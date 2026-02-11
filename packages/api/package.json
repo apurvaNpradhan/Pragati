@@ -1,0 +1,27 @@
+{
+	"name": "@zenkai/api",
+	"type": "module",
+	"exports": {
+		".": {
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"default": "./src/*.ts"
+		}
+	},
+	"scripts": {},
+	"dependencies": {
+		"@trpc/client": "catalog:",
+		"@trpc/server": "catalog:",
+		"@zenkai/auth": "workspace:*",
+		"@zenkai/db": "workspace:*",
+		"@zenkai/env": "workspace:*",
+		"better-auth": "catalog:",
+		"dotenv": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@zenkai/config": "workspace:*",
+		"typescript": "catalog:"
+	}
+}

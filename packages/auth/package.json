@@ -1,0 +1,24 @@
+{
+	"name": "@zenkai/auth",
+	"type": "module",
+	"exports": {
+		".": {
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"default": "./src/*.ts"
+		}
+	},
+	"scripts": {},
+	"dependencies": {
+		"@zenkai/db": "workspace:*",
+		"@zenkai/env": "workspace:*",
+		"better-auth": "catalog:",
+		"dotenv": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@zenkai/config": "workspace:*",
+		"typescript": "catalog:"
+	}
+}

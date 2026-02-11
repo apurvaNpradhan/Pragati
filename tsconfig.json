@@ -1,0 +1,3 @@
+{
+	"extends": "@zenkai/config/tsconfig.base.json"
+}
