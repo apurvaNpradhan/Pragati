@@ -1,10 +1,16 @@
 import { expo } from "@better-auth/expo";
 import { db } from "@zenkai/db";
 import * as schema from "@zenkai/db/schema/auth";
+import ChangeEmail from "@zenkai/email/changeEmail";
+import DeleteAccountEmail from "@zenkai/email/deleteAccount";
+import ResetPassword from "@zenkai/email/resetPassword";
+import VerifyEmail from "@zenkai/email/verifyEmail";
 import { env } from "@zenkai/env/server";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { Resend } from "resend";
 
+const resend = new Resend(env.RESEND_API_KEY);
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
 		provider: "pg",
@@ -28,7 +34,7 @@ export const auth = betterAuth({
 		requireEmailVerification: false,
 		sendResetPassword: async (data) => {
 			const { user, url } = data;
-			/* 	await resend.emails.send({
+			await resend.emails.send({
 				from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
 				to: user.email,
 				subject: "Reset your password",
@@ -37,37 +43,37 @@ export const auth = betterAuth({
 					resetUrl: url,
 					userEmail: user.email,
 				}),
-			}); */
+			});
 		},
-		emailVerification: {
-			sendOnSignUp: true,
-			sendVerificationEmail: async ({ user, url }) => {
-				/* 			await resend.emails.send({
+	},
+	emailVerification: {
+		sendOnSignUp: true,
+		sendVerificationEmail: async ({ user, url }) => {
+			await resend.emails.send({
 				from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
 				to: user.email,
 				subject: "Verify your email",
 				react: VerifyEmail({ username: user.name, verifyUrl: url }),
-			}); */
-			},
+			});
 		},
 	},
 	user: {
 		deleteUser: {
 			enabled: true,
 			sendDeleteAccountVerification: async ({ user, url }) => {
-				/* 				await resend.emails.send({
+				await resend.emails.send({
 					from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
 					to: user.email,
 					subject: "Delete your account",
 					react: DeleteAccountEmail({ username: user.name, deleteUrl: url }),
 				});
-			}, */
 			},
-			changeEmail: {
-				enabled: true,
-				updateEmailWithoutVerification: false,
-				async sendChangeEmailConfirmation({ user, newEmail, url }) {
-					/* 				await resend.emails.send({
+		},
+		changeEmail: {
+			enabled: true,
+			updateEmailWithoutVerification: false,
+			async sendChangeEmailConfirmation({ user, newEmail, url }) {
+				await resend.emails.send({
 					from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
 					to: user.email,
 					subject: "Approve email change",
@@ -76,8 +82,7 @@ export const auth = betterAuth({
 						newEmail,
 						changeEmailUrl: url,
 					}),
-				}); */
-				},
+				});
 			},
 		},
 	},

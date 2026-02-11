@@ -11,11 +11,13 @@
 	},
 	"scripts": {},
 	"dependencies": {
+		"@zenkai/email": "workspace:*",
+		"@better-auth/expo": "catalog:",
 		"@zenkai/db": "workspace:*",
 		"@zenkai/env": "workspace:*",
 		"better-auth": "catalog:",
-		"@better-auth/expo": "catalog:",
 		"dotenv": "catalog:",
+		"resend": "^6.9.2",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
