@@ -1,3 +1,4 @@
+import { expo } from "@better-auth/expo";
 import { db } from "@zenkai/db";
 import * as schema from "@zenkai/db/schema/auth";
 import { env } from "@zenkai/env/server";
@@ -10,16 +11,86 @@ export const auth = betterAuth({
 
 		schema: schema,
 	}),
-	trustedOrigins: [env.CORS_ORIGIN],
+	trustedOrigins: [
+		env.CORS_ORIGIN,
+		"zenkai://",
+		...(env.NODE_ENV === "development"
+			? [
+					"exp://",
+					"exp://**",
+					"exp://192.168.*.*:*/**",
+					"http://localhost:8081",
+				]
+			: []),
+	],
 	emailAndPassword: {
 		enabled: true,
+		requireEmailVerification: false,
+		sendResetPassword: async (data) => {
+			const { user, url } = data;
+			/* 	await resend.emails.send({
+				from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
+				to: user.email,
+				subject: "Reset your password",
+				react: ResetPassword({
+					username: user.name,
+					resetUrl: url,
+					userEmail: user.email,
+				}),
+			}); */
+		},
+		emailVerification: {
+			sendOnSignUp: true,
+			sendVerificationEmail: async ({ user, url }) => {
+				/* 			await resend.emails.send({
+				from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
+				to: user.email,
+				subject: "Verify your email",
+				react: VerifyEmail({ username: user.name, verifyUrl: url }),
+			}); */
+			},
+		},
 	},
+	user: {
+		deleteUser: {
+			enabled: true,
+			sendDeleteAccountVerification: async ({ user, url }) => {
+				/* 				await resend.emails.send({
+					from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
+					to: user.email,
+					subject: "Delete your account",
+					react: DeleteAccountEmail({ username: user.name, deleteUrl: url }),
+				});
+			}, */
+			},
+			changeEmail: {
+				enabled: true,
+				updateEmailWithoutVerification: false,
+				async sendChangeEmailConfirmation({ user, newEmail, url }) {
+					/* 				await resend.emails.send({
+					from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
+					to: user.email,
+					subject: "Approve email change",
+					react: ChangeEmail({
+						username: user.name,
+						newEmail,
+						changeEmailUrl: url,
+					}),
+				}); */
+				},
+			},
+		},
+	},
+
 	advanced: {
+		database: {
+			generateId: false,
+		},
 		defaultCookieAttributes: {
 			sameSite: "none",
 			secure: true,
 			httpOnly: true,
 		},
 	},
-	plugins: [],
+	plugins: [expo()],
 });

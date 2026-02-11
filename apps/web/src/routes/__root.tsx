@@ -12,6 +12,8 @@ import { Toaster } from "@/components/ui/sonner";
 import type { trpc } from "@/utils/trpc";
 
 import "../index.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { ModalProvider } from "@/providers/modal-provider";
 
 export interface RouterAppContext {
 	trpc: typeof trpc;
@@ -47,10 +49,13 @@ function RootComponent() {
 				attribute="class"
 				defaultTheme="dark"
 				disableTransitionOnChange
-				storageKey="vite-ui-theme"
+				storageKey="zenkai-theme"
 			>
-				<Outlet />
+				<TooltipProvider>
+					<Outlet />
+				</TooltipProvider>
 				<Toaster richColors />
+				<ModalProvider />
 			</ThemeProvider>
 			<TanStackRouterDevtools position="bottom-left" />
 			<ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />

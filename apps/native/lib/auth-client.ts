@@ -1,4 +1,5 @@
 import { expoClient } from "@better-auth/expo/client";
+import { queryOptions } from "@tanstack/react-query";
 import { env } from "@zenkai/env/native";
 import { createAuthClient } from "better-auth/react";
 import Constants from "expo-constants";
@@ -13,4 +14,13 @@ export const authClient = createAuthClient({
 			storage: SecureStore,
 		}),
 	],
+});
+
+export const sessionQueryOptions = queryOptions({
+	queryKey: ["session"],
+	queryFn: async () => {
+		const { data } = await authClient.getSession();
+		return data;
+	},
+	staleTime: 24 * 60 * 60 * 1000,
 });
