@@ -14,6 +14,9 @@ services:
       - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
       - CORS_ORIGIN=${CORS_ORIGIN}
       - DATABASE_URL=${DATABASE_URL}
+      - RESEND_API_KEY=${RESEND_API_KEY}
+      - RESEND_EMAIL_SENDER_NAME=${RESEND_EMAIL_SENDER_NAME}
+      - RESEND_EMAIL_SENDER_ADDRESS=${RESEND_EMAIL_SENDER_ADDRESS}
     restart: unless-stopped
     networks:
       - zenkai-network
