@@ -8,6 +8,7 @@ import VerifyEmail from "@zenkai/email/verifyEmail";
 import { env } from "@zenkai/env/server";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { customSession } from "better-auth/plugins";
 import { Resend } from "resend";
 
 const resend = new Resend(env.RESEND_API_KEY);
@@ -58,6 +59,14 @@ export const auth = betterAuth({
 		},
 	},
 	user: {
+		additionalFields: {
+			onboardingCompleted: {
+				type: "date",
+				required: false,
+				defaultValue: null,
+				input: true,
+			},
+		},
 		deleteUser: {
 			enabled: true,
 			sendDeleteAccountVerification: async ({ user, url }) => {
@@ -97,5 +106,18 @@ export const auth = betterAuth({
 			httpOnly: true,
 		},
 	},
-	plugins: [expo()],
+	plugins: [
+		expo(),
+		customSession(async ({ user, session }) => {
+			return {
+				user: {
+					...user,
+					onboardingCompleted: user.onboardingCompleted,
+				},
+				session: {
+					...session,
+				},
+			};
+		}),
+	],
 });

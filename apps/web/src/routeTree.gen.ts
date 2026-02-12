@@ -10,20 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as signRouteRouteImport } from './routes/(sign)/route'
-import { Route as appRouteRouteImport } from './routes/(app)/route'
+import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
 import { Route as publicIndexRouteImport } from './routes/(public)/index'
 import { Route as signSignUpRouteImport } from './routes/(sign)/sign-up'
 import { Route as signSignInRouteImport } from './routes/(sign)/sign-in'
-import { Route as appHomeRouteImport } from './routes/(app)/home'
-import { Route as appSettingsAccountProfileIndexRouteImport } from './routes/(app)/settings/account/profile/index'
-import { Route as appSettingsAccountPreferencesIndexRouteImport } from './routes/(app)/settings/account/preferences/index'
+import { Route as authenticatedOnboardingRouteRouteImport } from './routes/(authenticated)/onboarding/route'
+import { Route as authenticatedappRouteRouteImport } from './routes/(authenticated)/(app)/route'
+import { Route as authenticatedOnboardingIndexRouteImport } from './routes/(authenticated)/onboarding/index'
+import { Route as authenticatedOnboardingStep1RouteImport } from './routes/(authenticated)/onboarding/step-1'
+import { Route as authenticatedOnboardingCompleteRouteImport } from './routes/(authenticated)/onboarding/complete'
+import { Route as authenticatedappHomeRouteImport } from './routes/(authenticated)/(app)/home'
+import { Route as authenticatedSettingsAccountProfileIndexRouteImport } from './routes/(authenticated)/settings/account/profile/index'
+import { Route as authenticatedSettingsAccountPreferencesIndexRouteImport } from './routes/(authenticated)/settings/account/preferences/index'
 
 const signRouteRoute = signRouteRouteImport.update({
   id: '/(sign)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const appRouteRoute = appRouteRouteImport.update({
-  id: '/(app)',
+const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
+  id: '/(authenticated)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const publicIndexRoute = publicIndexRouteImport.update({
@@ -41,82 +46,134 @@ const signSignInRoute = signSignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => signRouteRoute,
 } as any)
-const appHomeRoute = appHomeRouteImport.update({
+const authenticatedOnboardingRouteRoute =
+  authenticatedOnboardingRouteRouteImport.update({
+    id: '/onboarding',
+    path: '/onboarding',
+    getParentRoute: () => authenticatedRouteRoute,
+  } as any)
+const authenticatedappRouteRoute = authenticatedappRouteRouteImport.update({
+  id: '/(app)',
+  getParentRoute: () => authenticatedRouteRoute,
+} as any)
+const authenticatedOnboardingIndexRoute =
+  authenticatedOnboardingIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => authenticatedOnboardingRouteRoute,
+  } as any)
+const authenticatedOnboardingStep1Route =
+  authenticatedOnboardingStep1RouteImport.update({
+    id: '/step-1',
+    path: '/step-1',
+    getParentRoute: () => authenticatedOnboardingRouteRoute,
+  } as any)
+const authenticatedOnboardingCompleteRoute =
+  authenticatedOnboardingCompleteRouteImport.update({
+    id: '/complete',
+    path: '/complete',
+    getParentRoute: () => authenticatedOnboardingRouteRoute,
+  } as any)
+const authenticatedappHomeRoute = authenticatedappHomeRouteImport.update({
   id: '/home',
   path: '/home',
-  getParentRoute: () => appRouteRoute,
+  getParentRoute: () => authenticatedappRouteRoute,
 } as any)
-const appSettingsAccountProfileIndexRoute =
-  appSettingsAccountProfileIndexRouteImport.update({
+const authenticatedSettingsAccountProfileIndexRoute =
+  authenticatedSettingsAccountProfileIndexRouteImport.update({
     id: '/settings/account/profile/',
     path: '/settings/account/profile/',
-    getParentRoute: () => appRouteRoute,
+    getParentRoute: () => authenticatedRouteRoute,
   } as any)
-const appSettingsAccountPreferencesIndexRoute =
-  appSettingsAccountPreferencesIndexRouteImport.update({
+const authenticatedSettingsAccountPreferencesIndexRoute =
+  authenticatedSettingsAccountPreferencesIndexRouteImport.update({
     id: '/settings/account/preferences/',
     path: '/settings/account/preferences/',
-    getParentRoute: () => appRouteRoute,
+    getParentRoute: () => authenticatedRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/home': typeof appHomeRoute
+  '/onboarding': typeof authenticatedOnboardingRouteRouteWithChildren
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
-  '/settings/account/preferences/': typeof appSettingsAccountPreferencesIndexRoute
-  '/settings/account/profile/': typeof appSettingsAccountProfileIndexRoute
+  '/home': typeof authenticatedappHomeRoute
+  '/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
+  '/onboarding/step-1': typeof authenticatedOnboardingStep1Route
+  '/onboarding/': typeof authenticatedOnboardingIndexRoute
+  '/settings/account/preferences/': typeof authenticatedSettingsAccountPreferencesIndexRoute
+  '/settings/account/profile/': typeof authenticatedSettingsAccountProfileIndexRoute
 }
 export interface FileRoutesByTo {
-  '/home': typeof appHomeRoute
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
-  '/settings/account/preferences': typeof appSettingsAccountPreferencesIndexRoute
-  '/settings/account/profile': typeof appSettingsAccountProfileIndexRoute
+  '/home': typeof authenticatedappHomeRoute
+  '/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
+  '/onboarding/step-1': typeof authenticatedOnboardingStep1Route
+  '/onboarding': typeof authenticatedOnboardingIndexRoute
+  '/settings/account/preferences': typeof authenticatedSettingsAccountPreferencesIndexRoute
+  '/settings/account/profile': typeof authenticatedSettingsAccountProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/(app)': typeof appRouteRouteWithChildren
+  '/(authenticated)': typeof authenticatedRouteRouteWithChildren
   '/(sign)': typeof signRouteRouteWithChildren
-  '/(app)/home': typeof appHomeRoute
+  '/(authenticated)/(app)': typeof authenticatedappRouteRouteWithChildren
+  '/(authenticated)/onboarding': typeof authenticatedOnboardingRouteRouteWithChildren
   '/(sign)/sign-in': typeof signSignInRoute
   '/(sign)/sign-up': typeof signSignUpRoute
   '/(public)/': typeof publicIndexRoute
-  '/(app)/settings/account/preferences/': typeof appSettingsAccountPreferencesIndexRoute
-  '/(app)/settings/account/profile/': typeof appSettingsAccountProfileIndexRoute
+  '/(authenticated)/(app)/home': typeof authenticatedappHomeRoute
+  '/(authenticated)/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
+  '/(authenticated)/onboarding/step-1': typeof authenticatedOnboardingStep1Route
+  '/(authenticated)/onboarding/': typeof authenticatedOnboardingIndexRoute
+  '/(authenticated)/settings/account/preferences/': typeof authenticatedSettingsAccountPreferencesIndexRoute
+  '/(authenticated)/settings/account/profile/': typeof authenticatedSettingsAccountProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/home'
+    | '/onboarding'
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/home'
+    | '/onboarding/complete'
+    | '/onboarding/step-1'
+    | '/onboarding/'
     | '/settings/account/preferences/'
     | '/settings/account/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/home'
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/home'
+    | '/onboarding/complete'
+    | '/onboarding/step-1'
+    | '/onboarding'
     | '/settings/account/preferences'
     | '/settings/account/profile'
   id:
     | '__root__'
-    | '/(app)'
+    | '/(authenticated)'
     | '/(sign)'
-    | '/(app)/home'
+    | '/(authenticated)/(app)'
+    | '/(authenticated)/onboarding'
     | '/(sign)/sign-in'
     | '/(sign)/sign-up'
     | '/(public)/'
-    | '/(app)/settings/account/preferences/'
-    | '/(app)/settings/account/profile/'
+    | '/(authenticated)/(app)/home'
+    | '/(authenticated)/onboarding/complete'
+    | '/(authenticated)/onboarding/step-1'
+    | '/(authenticated)/onboarding/'
+    | '/(authenticated)/settings/account/preferences/'
+    | '/(authenticated)/settings/account/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  appRouteRoute: typeof appRouteRouteWithChildren
+  authenticatedRouteRoute: typeof authenticatedRouteRouteWithChildren
   signRouteRoute: typeof signRouteRouteWithChildren
   publicIndexRoute: typeof publicIndexRoute
 }
@@ -130,11 +187,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof signRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(app)': {
-      id: '/(app)'
+    '/(authenticated)': {
+      id: '/(authenticated)'
       path: ''
       fullPath: ''
-      preLoaderRoute: typeof appRouteRouteImport
+      preLoaderRoute: typeof authenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/': {
@@ -158,46 +215,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof signSignInRouteImport
       parentRoute: typeof signRouteRoute
     }
-    '/(app)/home': {
-      id: '/(app)/home'
+    '/(authenticated)/onboarding': {
+      id: '/(authenticated)/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof authenticatedOnboardingRouteRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
+    '/(authenticated)/(app)': {
+      id: '/(authenticated)/(app)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof authenticatedappRouteRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
+    '/(authenticated)/onboarding/': {
+      id: '/(authenticated)/onboarding/'
+      path: '/'
+      fullPath: '/onboarding/'
+      preLoaderRoute: typeof authenticatedOnboardingIndexRouteImport
+      parentRoute: typeof authenticatedOnboardingRouteRoute
+    }
+    '/(authenticated)/onboarding/step-1': {
+      id: '/(authenticated)/onboarding/step-1'
+      path: '/step-1'
+      fullPath: '/onboarding/step-1'
+      preLoaderRoute: typeof authenticatedOnboardingStep1RouteImport
+      parentRoute: typeof authenticatedOnboardingRouteRoute
+    }
+    '/(authenticated)/onboarding/complete': {
+      id: '/(authenticated)/onboarding/complete'
+      path: '/complete'
+      fullPath: '/onboarding/complete'
+      preLoaderRoute: typeof authenticatedOnboardingCompleteRouteImport
+      parentRoute: typeof authenticatedOnboardingRouteRoute
+    }
+    '/(authenticated)/(app)/home': {
+      id: '/(authenticated)/(app)/home'
       path: '/home'
       fullPath: '/home'
-      preLoaderRoute: typeof appHomeRouteImport
-      parentRoute: typeof appRouteRoute
+      preLoaderRoute: typeof authenticatedappHomeRouteImport
+      parentRoute: typeof authenticatedappRouteRoute
     }
-    '/(app)/settings/account/profile/': {
-      id: '/(app)/settings/account/profile/'
+    '/(authenticated)/settings/account/profile/': {
+      id: '/(authenticated)/settings/account/profile/'
       path: '/settings/account/profile'
       fullPath: '/settings/account/profile/'
-      preLoaderRoute: typeof appSettingsAccountProfileIndexRouteImport
-      parentRoute: typeof appRouteRoute
+      preLoaderRoute: typeof authenticatedSettingsAccountProfileIndexRouteImport
+      parentRoute: typeof authenticatedRouteRoute
     }
-    '/(app)/settings/account/preferences/': {
-      id: '/(app)/settings/account/preferences/'
+    '/(authenticated)/settings/account/preferences/': {
+      id: '/(authenticated)/settings/account/preferences/'
       path: '/settings/account/preferences'
       fullPath: '/settings/account/preferences/'
-      preLoaderRoute: typeof appSettingsAccountPreferencesIndexRouteImport
-      parentRoute: typeof appRouteRoute
+      preLoaderRoute: typeof authenticatedSettingsAccountPreferencesIndexRouteImport
+      parentRoute: typeof authenticatedRouteRoute
     }
   }
 }
 
-interface appRouteRouteChildren {
-  appHomeRoute: typeof appHomeRoute
-  appSettingsAccountPreferencesIndexRoute: typeof appSettingsAccountPreferencesIndexRoute
-  appSettingsAccountProfileIndexRoute: typeof appSettingsAccountProfileIndexRoute
+interface authenticatedappRouteRouteChildren {
+  authenticatedappHomeRoute: typeof authenticatedappHomeRoute
 }
 
-const appRouteRouteChildren: appRouteRouteChildren = {
-  appHomeRoute: appHomeRoute,
-  appSettingsAccountPreferencesIndexRoute:
-    appSettingsAccountPreferencesIndexRoute,
-  appSettingsAccountProfileIndexRoute: appSettingsAccountProfileIndexRoute,
+const authenticatedappRouteRouteChildren: authenticatedappRouteRouteChildren = {
+  authenticatedappHomeRoute: authenticatedappHomeRoute,
 }
 
-const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
-  appRouteRouteChildren,
-)
+const authenticatedappRouteRouteWithChildren =
+  authenticatedappRouteRoute._addFileChildren(
+    authenticatedappRouteRouteChildren,
+  )
+
+interface authenticatedOnboardingRouteRouteChildren {
+  authenticatedOnboardingCompleteRoute: typeof authenticatedOnboardingCompleteRoute
+  authenticatedOnboardingStep1Route: typeof authenticatedOnboardingStep1Route
+  authenticatedOnboardingIndexRoute: typeof authenticatedOnboardingIndexRoute
+}
+
+const authenticatedOnboardingRouteRouteChildren: authenticatedOnboardingRouteRouteChildren =
+  {
+    authenticatedOnboardingCompleteRoute: authenticatedOnboardingCompleteRoute,
+    authenticatedOnboardingStep1Route: authenticatedOnboardingStep1Route,
+    authenticatedOnboardingIndexRoute: authenticatedOnboardingIndexRoute,
+  }
+
+const authenticatedOnboardingRouteRouteWithChildren =
+  authenticatedOnboardingRouteRoute._addFileChildren(
+    authenticatedOnboardingRouteRouteChildren,
+  )
+
+interface authenticatedRouteRouteChildren {
+  authenticatedappRouteRoute: typeof authenticatedappRouteRouteWithChildren
+  authenticatedOnboardingRouteRoute: typeof authenticatedOnboardingRouteRouteWithChildren
+  authenticatedSettingsAccountPreferencesIndexRoute: typeof authenticatedSettingsAccountPreferencesIndexRoute
+  authenticatedSettingsAccountProfileIndexRoute: typeof authenticatedSettingsAccountProfileIndexRoute
+}
+
+const authenticatedRouteRouteChildren: authenticatedRouteRouteChildren = {
+  authenticatedappRouteRoute: authenticatedappRouteRouteWithChildren,
+  authenticatedOnboardingRouteRoute:
+    authenticatedOnboardingRouteRouteWithChildren,
+  authenticatedSettingsAccountPreferencesIndexRoute:
+    authenticatedSettingsAccountPreferencesIndexRoute,
+  authenticatedSettingsAccountProfileIndexRoute:
+    authenticatedSettingsAccountProfileIndexRoute,
+}
+
+const authenticatedRouteRouteWithChildren =
+  authenticatedRouteRoute._addFileChildren(authenticatedRouteRouteChildren)
 
 interface signRouteRouteChildren {
   signSignInRoute: typeof signSignInRoute
@@ -214,7 +340,7 @@ const signRouteRouteWithChildren = signRouteRoute._addFileChildren(
 )
 
 const rootRouteChildren: RootRouteChildren = {
-  appRouteRoute: appRouteRouteWithChildren,
+  authenticatedRouteRoute: authenticatedRouteRouteWithChildren,
   signRouteRoute: signRouteRouteWithChildren,
   publicIndexRoute: publicIndexRoute,
 }

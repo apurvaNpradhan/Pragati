@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SettingLayout from "@/components/layout/setting-layout";
 import { AccountSettingsPage } from "@/features/settings/components/account-settings-page";
-export const Route = createFileRoute("/(app)/settings/account/profile/")({
+export const Route = createFileRoute(
+	"/(authenticated)/settings/account/profile/",
+)({
 	component: RouteComponent,
 	head: () => ({
 		meta: [

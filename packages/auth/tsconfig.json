@@ -7,5 +7,6 @@
 		"jsx": "react-jsx",
 		"outDir": "dist",
 		"composite": true
-	}
+	},
+	"include": ["types", "src"]
 }

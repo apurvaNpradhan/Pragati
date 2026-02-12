@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { HeaderProvider } from "@/components/layout/header-context";
 import { sessionQueryOptions } from "@/lib/auth-client";
 
-export const Route = createFileRoute("/(app)")({
+export const Route = createFileRoute("/(authenticated)")({
 	component: RouteComponent,
 	beforeLoad: async ({ context, location }) => {
 		const session =

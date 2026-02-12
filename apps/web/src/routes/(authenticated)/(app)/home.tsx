@@ -3,7 +3,7 @@ import { TeleportHeader } from "@/components/layout/header-context";
 import MainLayout from "@/components/layout/main-layout";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
-export const Route = createFileRoute("/(app)/home")({
+export const Route = createFileRoute("/(authenticated)/(app)/home")({
 	component: RouteComponent,
 });
 

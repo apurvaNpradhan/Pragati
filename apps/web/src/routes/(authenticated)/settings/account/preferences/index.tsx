@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import SettingLayout from "@/components/layout/setting-layout";
 import { PreferencesForm } from "@/features/settings/components/preferences-form";
 
-export const Route = createFileRoute("/(app)/settings/account/preferences/")({
+export const Route = createFileRoute(
+	"/(authenticated)/settings/account/preferences/",
+)({
 	component: RouteComponent,
 	head: () => ({
 		meta: [

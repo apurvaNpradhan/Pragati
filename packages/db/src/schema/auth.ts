@@ -23,6 +23,7 @@ export const user = pgTable("user", {
 		.defaultNow()
 		.$onUpdate(() => /* @__PURE__ */ new Date())
 		.notNull(),
+	onboardingCompleted: timestamp("onboarding_completed"),
 });
 
 export const session = pgTable(

@@ -49,7 +49,7 @@ function RootLayoutContent() {
 	if (isPending) {
 		return (
 			<View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-				<Spinner variant="bars" />
+				<Spinner variant="dots" />
 			</View>
 		);
 	}
@@ -64,7 +64,14 @@ function RootLayoutContent() {
 					/>
 					<Stack screenOptions={{ headerShown: false }}>
 						{session?.session ? (
-							<Stack.Screen name="(app)" options={{ headerShown: false }} />
+							!session.user.onboardingCompleted ? (
+								<Stack.Screen
+									name="(onboarding)"
+									options={{ headerShown: false }}
+								/>
+							) : (
+								<Stack.Screen name="(app)" options={{ headerShown: false }} />
+							)
 						) : (
 							<Stack.Screen name="(auth)" options={{ headerShown: false }} />
 						)}
