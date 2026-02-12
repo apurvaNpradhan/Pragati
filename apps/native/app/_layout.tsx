@@ -64,7 +64,7 @@ function RootLayoutContent() {
 					/>
 					<Stack screenOptions={{ headerShown: false }}>
 						{session?.session ? (
-							!session.user.onboardingCompleted ? (
+							!session.user?.onboardingCompleted ? (
 								<Stack.Screen
 									name="(onboarding)"
 									options={{ headerShown: false }}

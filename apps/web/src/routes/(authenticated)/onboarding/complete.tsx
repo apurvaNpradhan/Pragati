@@ -14,7 +14,10 @@ export const Route = createFileRoute("/(authenticated)/onboarding/complete")({
 function RouteComponent() {
 	const { queryClient } = Route.useRouteContext();
 	const navigate = useNavigate();
-	const completed = useOnboardingStore((state) => state.step1Completed);
+	const profileCompleted = useOnboardingStore(
+		(state) => state.profileCompleted,
+	);
+	const step1Completed = useOnboardingStore((state) => state.step1Completed);
 	const form = useForm({});
 
 	const onSubmit = async () => {
@@ -33,18 +36,21 @@ function RouteComponent() {
 
 			toast.success("Onboarding completed successfully");
 
-			navigate({ to: "/home" });
-		} catch (err) {
+			navigate({ to: "/home", replace: true });
+		} catch {
 			toast.error("Failed to complete onboarding");
 		}
 	};
 
 	useEffect(() => {
 		if (!useOnboardingStore.persist.hasHydrated()) return;
-		if (!completed) {
-			navigate({ to: "/onboarding/step-1" });
+		if (!profileCompleted) {
+			navigate({ to: "/onboarding/setup-profile", replace: true });
+		} else if (!step1Completed) {
+			navigate({ to: "/onboarding/step-1", replace: true });
 		}
-	}, [navigate, completed]);
+	}, [profileCompleted, step1Completed, navigate]);
+
 	return (
 		<div className="flex h-svh w-full items-center justify-center">
 			<Card className="w-full max-w-md">

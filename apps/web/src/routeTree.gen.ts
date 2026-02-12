@@ -18,6 +18,7 @@ import { Route as authenticatedOnboardingRouteRouteImport } from './routes/(auth
 import { Route as authenticatedappRouteRouteImport } from './routes/(authenticated)/(app)/route'
 import { Route as authenticatedOnboardingIndexRouteImport } from './routes/(authenticated)/onboarding/index'
 import { Route as authenticatedOnboardingStep1RouteImport } from './routes/(authenticated)/onboarding/step-1'
+import { Route as authenticatedOnboardingSetupProfileRouteImport } from './routes/(authenticated)/onboarding/setup-profile'
 import { Route as authenticatedOnboardingCompleteRouteImport } from './routes/(authenticated)/onboarding/complete'
 import { Route as authenticatedappHomeRouteImport } from './routes/(authenticated)/(app)/home'
 import { Route as authenticatedSettingsAccountProfileIndexRouteImport } from './routes/(authenticated)/settings/account/profile/index'
@@ -68,6 +69,12 @@ const authenticatedOnboardingStep1Route =
     path: '/step-1',
     getParentRoute: () => authenticatedOnboardingRouteRoute,
   } as any)
+const authenticatedOnboardingSetupProfileRoute =
+  authenticatedOnboardingSetupProfileRouteImport.update({
+    id: '/setup-profile',
+    path: '/setup-profile',
+    getParentRoute: () => authenticatedOnboardingRouteRoute,
+  } as any)
 const authenticatedOnboardingCompleteRoute =
   authenticatedOnboardingCompleteRouteImport.update({
     id: '/complete',
@@ -99,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/': typeof publicIndexRoute
   '/home': typeof authenticatedappHomeRoute
   '/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
+  '/onboarding/setup-profile': typeof authenticatedOnboardingSetupProfileRoute
   '/onboarding/step-1': typeof authenticatedOnboardingStep1Route
   '/onboarding/': typeof authenticatedOnboardingIndexRoute
   '/settings/account/preferences/': typeof authenticatedSettingsAccountPreferencesIndexRoute
@@ -110,6 +118,7 @@ export interface FileRoutesByTo {
   '/': typeof publicIndexRoute
   '/home': typeof authenticatedappHomeRoute
   '/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
+  '/onboarding/setup-profile': typeof authenticatedOnboardingSetupProfileRoute
   '/onboarding/step-1': typeof authenticatedOnboardingStep1Route
   '/onboarding': typeof authenticatedOnboardingIndexRoute
   '/settings/account/preferences': typeof authenticatedSettingsAccountPreferencesIndexRoute
@@ -126,6 +135,7 @@ export interface FileRoutesById {
   '/(public)/': typeof publicIndexRoute
   '/(authenticated)/(app)/home': typeof authenticatedappHomeRoute
   '/(authenticated)/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
+  '/(authenticated)/onboarding/setup-profile': typeof authenticatedOnboardingSetupProfileRoute
   '/(authenticated)/onboarding/step-1': typeof authenticatedOnboardingStep1Route
   '/(authenticated)/onboarding/': typeof authenticatedOnboardingIndexRoute
   '/(authenticated)/settings/account/preferences/': typeof authenticatedSettingsAccountPreferencesIndexRoute
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/'
     | '/home'
     | '/onboarding/complete'
+    | '/onboarding/setup-profile'
     | '/onboarding/step-1'
     | '/onboarding/'
     | '/settings/account/preferences/'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/'
     | '/home'
     | '/onboarding/complete'
+    | '/onboarding/setup-profile'
     | '/onboarding/step-1'
     | '/onboarding'
     | '/settings/account/preferences'
@@ -166,6 +178,7 @@ export interface FileRouteTypes {
     | '/(public)/'
     | '/(authenticated)/(app)/home'
     | '/(authenticated)/onboarding/complete'
+    | '/(authenticated)/onboarding/setup-profile'
     | '/(authenticated)/onboarding/step-1'
     | '/(authenticated)/onboarding/'
     | '/(authenticated)/settings/account/preferences/'
@@ -243,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedOnboardingStep1RouteImport
       parentRoute: typeof authenticatedOnboardingRouteRoute
     }
+    '/(authenticated)/onboarding/setup-profile': {
+      id: '/(authenticated)/onboarding/setup-profile'
+      path: '/setup-profile'
+      fullPath: '/onboarding/setup-profile'
+      preLoaderRoute: typeof authenticatedOnboardingSetupProfileRouteImport
+      parentRoute: typeof authenticatedOnboardingRouteRoute
+    }
     '/(authenticated)/onboarding/complete': {
       id: '/(authenticated)/onboarding/complete'
       path: '/complete'
@@ -289,6 +309,7 @@ const authenticatedappRouteRouteWithChildren =
 
 interface authenticatedOnboardingRouteRouteChildren {
   authenticatedOnboardingCompleteRoute: typeof authenticatedOnboardingCompleteRoute
+  authenticatedOnboardingSetupProfileRoute: typeof authenticatedOnboardingSetupProfileRoute
   authenticatedOnboardingStep1Route: typeof authenticatedOnboardingStep1Route
   authenticatedOnboardingIndexRoute: typeof authenticatedOnboardingIndexRoute
 }
@@ -296,6 +317,8 @@ interface authenticatedOnboardingRouteRouteChildren {
 const authenticatedOnboardingRouteRouteChildren: authenticatedOnboardingRouteRouteChildren =
   {
     authenticatedOnboardingCompleteRoute: authenticatedOnboardingCompleteRoute,
+    authenticatedOnboardingSetupProfileRoute:
+      authenticatedOnboardingSetupProfileRoute,
     authenticatedOnboardingStep1Route: authenticatedOnboardingStep1Route,
     authenticatedOnboardingIndexRoute: authenticatedOnboardingIndexRoute,
   }

@@ -1,68 +1,66 @@
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
 import { View } from "@/components/ui/view";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 
 export default function Step1Screen() {
 	const router = useRouter();
+	const profileCompleted = useOnboardingStore(
+		(state) => state.profileCompleted,
+	);
+	const step1Completed = useOnboardingStore((state) => state.step1Completed);
+
+	useEffect(() => {
+		if (!useOnboardingStore.persist.hasHydrated()) return;
+		if (!profileCompleted) {
+			router.replace("/setup-profile");
+		} else if (step1Completed) {
+			router.replace("/complete");
+		}
+	}, [profileCompleted, step1Completed, router]);
+
 	const form = useForm({});
 
 	const onSubmit = async () => {
 		useOnboardingStore.setState({
 			step1Completed: true,
 		});
-		router.push("/complete" as any);
+		router.replace("/complete");
 	};
 
 	return (
-		<View style={styles.container}>
-			<Card style={styles.card}>
-				<CardContent style={styles.content}>
-					<Text style={styles.title}>Welcome to Zenkai</Text>
-					<Text style={styles.description}>
-						Let's get started with your journey. This is the first step of your
-						onboarding.
-					</Text>
-					<Button
-						onPress={form.handleSubmit(onSubmit)}
-						loading={form.formState.isSubmitting}
-						style={styles.button}
-					>
-						Complete Step 1
-					</Button>
-				</CardContent>
-			</Card>
-		</View>
+		<SafeAreaView edges={["top"]} style={{ flex: 1 }}>
+			<View style={styles.container}>
+				<Text variant="title" style={{ textAlign: "center" }}>
+					Welcome to Zenkai
+				</Text>
+				<Button
+					onPress={form.handleSubmit(onSubmit)}
+					loading={form.formState.isSubmitting}
+					style={styles.button}
+				>
+					Complete Step 1
+				</Button>
+			</View>
+		</SafeAreaView>
 	);
 }
 
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		justifyContent: "center",
-		padding: 20,
+		flexDirection: "column",
+		paddingHorizontal: 14,
 	},
-	card: {
-		width: "100%",
-	},
-	content: {
-		gap: 16,
-	},
-	title: {
-		fontSize: 24,
-		fontWeight: "bold",
-		textAlign: "center",
-	},
-	description: {
-		fontSize: 16,
-		textAlign: "center",
-		color: "#666",
-	},
+
 	button: {
-		marginTop: 8,
+		flex: 1,
+		marginTop: "auto",
+		marginBottom: 24,
 	},
 });

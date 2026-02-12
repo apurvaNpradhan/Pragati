@@ -11,19 +11,28 @@ export const Route = createFileRoute("/(authenticated)/onboarding/step-1")({
 
 function RouteComponent() {
 	const navigate = useNavigate();
-	const completed = useOnboardingStore((state) => state.step1Completed);
+	const profileCompleted = useOnboardingStore(
+		(state) => state.profileCompleted,
+	);
+	const step1Completed = useOnboardingStore((state) => state.step1Completed);
 	const form = useForm({});
 
 	const onSubmit = async () => {
 		useOnboardingStore.setState({
 			step1Completed: true,
 		});
-		navigate({ to: "/onboarding/complete" });
+		navigate({ to: "/onboarding/complete", replace: true });
 	};
 
 	useEffect(() => {
 		if (!useOnboardingStore.persist.hasHydrated()) return;
-	}, [navigate, completed]);
+		if (!profileCompleted) {
+			navigate({ to: "/onboarding/setup-profile", replace: true });
+		} else if (step1Completed) {
+			navigate({ to: "/onboarding/complete", replace: true });
+		}
+	}, [profileCompleted, step1Completed, navigate]);
+
 	return (
 		<div className="flex h-svh w-full items-center justify-center">
 			<Card className="w-full max-w-md">

@@ -3,8 +3,8 @@ import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
 import { useToast } from "@/components/ui/toast";
 import { View } from "@/components/ui/view";
@@ -15,15 +15,20 @@ export default function CompleteScreen() {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 	const toast = useToast();
+	const profileCompleted = useOnboardingStore(
+		(state) => state.profileCompleted,
+	);
 	const step1Completed = useOnboardingStore((state) => state.step1Completed);
 	const form = useForm({});
 
 	useEffect(() => {
 		if (!useOnboardingStore.persist.hasHydrated()) return;
-		if (!step1Completed) {
-			router.replace("/step-1");
+		if (!profileCompleted) {
+			router.replace("/setup-profile" as any);
+		} else if (!step1Completed) {
+			router.replace("/step-1" as any);
 		}
-	}, [step1Completed, router]);
+	}, [profileCompleted, step1Completed, router]);
 
 	const onSubmit = async () => {
 		try {
@@ -48,50 +53,39 @@ export default function CompleteScreen() {
 	};
 
 	return (
-		<View style={styles.container}>
-			<Card style={styles.card}>
-				<CardContent style={styles.content}>
-					<Text style={styles.title}>All Caught Up!</Text>
-					<Text style={styles.description}>
-						You're all set to start using Zenkai. Click below to finish the
-						onboarding.
-					</Text>
-					<Button
-						onPress={form.handleSubmit(onSubmit)}
-						loading={form.formState.isSubmitting}
-						style={styles.button}
-					>
-						Finish onboarding
-					</Button>
-				</CardContent>
-			</Card>
-		</View>
+		<SafeAreaView edges={["top"]} style={{ flex: 1 }}>
+			<View style={styles.container}>
+				<Text variant="title" style={{ textAlign: "center" }}>
+					All Caught Up!
+				</Text>
+
+				<Button
+					onPress={form.handleSubmit(onSubmit)}
+					loading={form.formState.isSubmitting}
+					style={styles.button}
+				>
+					Finish onboarding
+				</Button>
+			</View>
+		</SafeAreaView>
 	);
 }
 
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		justifyContent: "center",
-		padding: 20,
-	},
-	card: {
-		width: "100%",
-	},
-	content: {
-		gap: 16,
-	},
-	title: {
-		fontSize: 24,
-		fontWeight: "bold",
-		textAlign: "center",
+		flexDirection: "column",
+		paddingHorizontal: 14,
 	},
 	description: {
 		fontSize: 16,
 		textAlign: "center",
 		color: "#666",
+		marginTop: 8,
 	},
 	button: {
-		marginTop: 8,
+		marginTop: "auto",
+		flex: 1,
+		marginBottom: 24,
 	},
 });

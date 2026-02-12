@@ -106,6 +106,19 @@ export const auth = betterAuth({
 			httpOnly: true,
 		},
 	},
+	socialProviders: {
+		google: {
+			prompt: "select_account consent",
+			accessType: "offline",
+			clientId: env.GOOGLE_CLIENT_ID,
+			clientSecret: env.GOOGLE_CLIENT_SECRET,
+		},
+		github: {
+			clientId: env.GITHUB_CLIENT_ID,
+			clientSecret: env.GITHUB_CLIENT_SECRET,
+		},
+	},
+	baseURL: env.BETTER_AUTH_URL,
 	plugins: [
 		expo(),
 		customSession(async ({ user, session }) => {

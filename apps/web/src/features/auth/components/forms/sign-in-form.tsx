@@ -56,6 +56,7 @@ export default function SignInForm({
 		await authClient.signIn.social({
 			provider,
 			callbackURL: `${env.VITE_BASE_URL}/home`,
+			newUserCallbackURL: `${env.VITE_BASE_URL}/onboarding/setup-profile`,
 		});
 	};
 

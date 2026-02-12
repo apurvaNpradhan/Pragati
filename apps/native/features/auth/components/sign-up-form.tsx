@@ -14,6 +14,7 @@ import { View } from "@/components/ui/view";
 import { useColor } from "@/hooks/useColor";
 import { authClient } from "@/lib/auth-client";
 import { queryClient } from "@/utils/trpc";
+import { SocialAuth } from "./social-auth";
 
 const signUpSchema = z.object({
 	name: z.string().min(2, "Name must be at least 2 characters"),
@@ -103,6 +104,8 @@ export function SignUpForm() {
 					</Text>
 				</View>
 			)}
+
+			<SocialAuth />
 
 			<View style={{ gap: 12 }}>
 				<Controller

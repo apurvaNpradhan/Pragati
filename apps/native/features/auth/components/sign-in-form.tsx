@@ -14,6 +14,7 @@ import { View } from "@/components/ui/view";
 import { useColor } from "@/hooks/useColor";
 import { authClient } from "@/lib/auth-client";
 import { queryClient } from "@/utils/trpc";
+import { SocialAuth } from "./social-auth";
 
 const signInSchema = z.object({
 	email: z.string().email("Invalid email address"),
@@ -96,6 +97,8 @@ export function SignInForm() {
 					</Text>
 				</View>
 			)}
+
+			<SocialAuth />
 
 			<View style={{ gap: 12 }}>
 				<Controller
