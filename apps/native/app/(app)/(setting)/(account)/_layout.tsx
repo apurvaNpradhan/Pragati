@@ -27,6 +27,12 @@ export default function HomeLayout() {
 					headerShown: false,
 				}}
 			/>
+			<Stack.Screen
+				name="sessions"
+				options={{
+					headerShown: false,
+				}}
+			/>
 		</Stack>
 	);
 }

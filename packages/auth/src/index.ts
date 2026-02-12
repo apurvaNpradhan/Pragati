@@ -111,6 +111,7 @@ export const auth = betterAuth({
 			prompt: "select_account consent",
 			accessType: "offline",
 			clientId: env.GOOGLE_CLIENT_ID,
+			scope: ["email", "profile"],
 			clientSecret: env.GOOGLE_CLIENT_SECRET,
 		},
 		github: {

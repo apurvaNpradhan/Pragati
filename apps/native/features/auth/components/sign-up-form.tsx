@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import { useToast } from "@/components/ui/toast";
 import { View } from "@/components/ui/view";
+import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { useColor } from "@/hooks/useColor";
 import { authClient } from "@/lib/auth-client";
 import { queryClient } from "@/utils/trpc";
@@ -55,7 +56,7 @@ export function SignUpForm() {
 				password: data.password,
 			},
 			{
-				onError(ctx) {
+				onError(ctx: { error: { message?: string } }) {
 					toast({
 						title: "Error",
 						description: ctx.error?.message || "Failed to sign up",
@@ -70,8 +71,12 @@ export function SignUpForm() {
 						description: "Account created successfully!",
 						variant: "success",
 					});
-					await queryClient.invalidateQueries({ queryKey: ["session"] });
-					router.replace("/(app)/(home)");
+					useOnboardingStore.setState({
+						profileCompleted: false,
+						step1Completed: false,
+					});
+					await queryClient.refetchQueries({ queryKey: ["session"] });
+					router.replace("/(onboarding)/setup-profile" as any);
 				},
 				onFinished() {
 					setIsLoading(false);

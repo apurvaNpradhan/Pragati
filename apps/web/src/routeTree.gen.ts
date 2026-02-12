@@ -14,6 +14,7 @@ import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)
 import { Route as publicIndexRouteImport } from './routes/(public)/index'
 import { Route as signSignUpRouteImport } from './routes/(sign)/sign-up'
 import { Route as signSignInRouteImport } from './routes/(sign)/sign-in'
+import { Route as publicGoodbyeRouteImport } from './routes/(public)/goodbye'
 import { Route as authenticatedOnboardingRouteRouteImport } from './routes/(authenticated)/onboarding/route'
 import { Route as authenticatedappRouteRouteImport } from './routes/(authenticated)/(app)/route'
 import { Route as authenticatedOnboardingIndexRouteImport } from './routes/(authenticated)/onboarding/index'
@@ -46,6 +47,11 @@ const signSignInRoute = signSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
   getParentRoute: () => signRouteRoute,
+} as any)
+const publicGoodbyeRoute = publicGoodbyeRouteImport.update({
+  id: '/(public)/goodbye',
+  path: '/goodbye',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const authenticatedOnboardingRouteRoute =
   authenticatedOnboardingRouteRouteImport.update({
@@ -101,6 +107,7 @@ const authenticatedSettingsAccountPreferencesIndexRoute =
 
 export interface FileRoutesByFullPath {
   '/onboarding': typeof authenticatedOnboardingRouteRouteWithChildren
+  '/goodbye': typeof publicGoodbyeRoute
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/settings/account/profile/': typeof authenticatedSettingsAccountProfileIndexRoute
 }
 export interface FileRoutesByTo {
+  '/goodbye': typeof publicGoodbyeRoute
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/(sign)': typeof signRouteRouteWithChildren
   '/(authenticated)/(app)': typeof authenticatedappRouteRouteWithChildren
   '/(authenticated)/onboarding': typeof authenticatedOnboardingRouteRouteWithChildren
+  '/(public)/goodbye': typeof publicGoodbyeRoute
   '/(sign)/sign-in': typeof signSignInRoute
   '/(sign)/sign-up': typeof signSignUpRoute
   '/(public)/': typeof publicIndexRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/onboarding'
+    | '/goodbye'
     | '/sign-in'
     | '/sign-up'
     | '/'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/settings/account/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/goodbye'
     | '/sign-in'
     | '/sign-up'
     | '/'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/(sign)'
     | '/(authenticated)/(app)'
     | '/(authenticated)/onboarding'
+    | '/(public)/goodbye'
     | '/(sign)/sign-in'
     | '/(sign)/sign-up'
     | '/(public)/'
@@ -188,6 +200,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authenticatedRouteRoute: typeof authenticatedRouteRouteWithChildren
   signRouteRoute: typeof signRouteRouteWithChildren
+  publicGoodbyeRoute: typeof publicGoodbyeRoute
   publicIndexRoute: typeof publicIndexRoute
 }
 
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/sign-in'
       preLoaderRoute: typeof signSignInRouteImport
       parentRoute: typeof signRouteRoute
+    }
+    '/(public)/goodbye': {
+      id: '/(public)/goodbye'
+      path: '/goodbye'
+      fullPath: '/goodbye'
+      preLoaderRoute: typeof publicGoodbyeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(authenticated)/onboarding': {
       id: '/(authenticated)/onboarding'
@@ -365,6 +385,7 @@ const signRouteRouteWithChildren = signRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authenticatedRouteRoute: authenticatedRouteRouteWithChildren,
   signRouteRoute: signRouteRouteWithChildren,
+  publicGoodbyeRoute: publicGoodbyeRoute,
   publicIndexRoute: publicIndexRoute,
 }
 export const routeTree = rootRouteImport

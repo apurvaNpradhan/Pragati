@@ -11,8 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import { useToast } from "@/components/ui/toast";
 import { View } from "@/components/ui/view";
+import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { useColor } from "@/hooks/useColor";
-import { authClient } from "@/lib/auth-client";
+import { authClient, sessionQueryOptions } from "@/lib/auth-client";
 import { queryClient } from "@/utils/trpc";
 import { SocialAuth } from "./social-auth";
 
@@ -50,7 +51,7 @@ export function SignInForm() {
 				password: data.password,
 			},
 			{
-				onError(ctx) {
+				onError(ctx: { error: { message?: string } }) {
 					setError(ctx.error?.message || "Invalid email or password");
 					toast({
 						title: "Error",
@@ -65,9 +66,18 @@ export function SignInForm() {
 						description: "Signed in successfully!",
 						variant: "success",
 					});
-					await queryClient.invalidateQueries({ queryKey: ["session"] });
-					router.replace("/(app)/(home)");
-					setIsLoading(false);
+					useOnboardingStore.setState({
+						profileCompleted: false,
+						step1Completed: false,
+					});
+					const res = await queryClient.fetchQuery(sessionQueryOptions);
+					if (res?.session) {
+						if (!res.user?.onboardingCompleted) {
+							router.replace("/(onboarding)/setup-profile");
+						} else {
+							router.replace("/(app)/(home)");
+						}
+					}
 				},
 			},
 		);
@@ -144,6 +154,18 @@ export function SignInForm() {
 						/>
 					)}
 				/>
+
+				<Pressable
+					onPress={() => router.push("/(auth)/forgot-password")}
+					style={({ pressed }) => ({
+						alignSelf: "flex-end",
+						opacity: pressed ? 0.7 : 1,
+					})}
+				>
+					<Text variant="caption" style={{ color: muted }}>
+						Forgot Password?
+					</Text>
+				</Pressable>
 
 				<Button
 					onPress={handleSubmit(onSubmit)}

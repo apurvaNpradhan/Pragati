@@ -4,7 +4,7 @@ import {
 	ChevronRight,
 	Mail,
 	ShieldCheck,
-	User,
+	Smartphone,
 } from "lucide-react-native";
 import type React from "react";
 import { Pressable, StyleSheet } from "react-native";
@@ -90,6 +90,11 @@ export default function AccountScreen() {
 							onPress={() =>
 								router.push("/(app)/(setting)/(account)/change-password")
 							}
+						/>
+						<MenuItem
+							icon={Smartphone}
+							label="Manage Sessions"
+							onPress={() => router.push("/(app)/(setting)/(account)/sessions")}
 						/>
 					</View>
 

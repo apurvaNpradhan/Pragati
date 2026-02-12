@@ -13,6 +13,7 @@ import {
 } from "react-native-reanimated";
 import { Spinner } from "@/components/ui/spinner";
 import { ToastProvider } from "@/components/ui/toast";
+import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { sessionQueryOptions } from "@/lib/auth-client";
 import { Colors } from "@/theme/colors";
@@ -31,7 +32,7 @@ SplashScreen.setOptions({
 
 function RootLayoutContent() {
 	const colorScheme = useColorScheme() || "dark";
-	const { data: session, isPending } = useQuery(sessionQueryOptions);
+	const { data: session, isPending, isLoading } = useQuery(sessionQueryOptions);
 
 	useEffect(() => {
 		if (Platform.OS === "android") {
@@ -46,7 +47,16 @@ function RootLayoutContent() {
 		);
 	}, [colorScheme]);
 
-	if (isPending) {
+	useEffect(() => {
+		if (session?.session && !session.user?.onboardingCompleted) {
+			useOnboardingStore.setState({
+				profileCompleted: false,
+				step1Completed: false,
+			});
+		}
+	}, [session]);
+
+	if (isPending || (!session && isLoading)) {
 		return (
 			<View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
 				<Spinner variant="dots" />

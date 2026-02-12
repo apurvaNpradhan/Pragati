@@ -15,6 +15,7 @@ import { Text } from "@/components/ui/text";
 import { View } from "@/components/ui/view";
 import { useColor } from "@/hooks/useColor";
 import { authClient } from "@/lib/auth-client";
+import { queryClient } from "@/utils/trpc";
 
 interface MenuItemProps {
 	icon: React.ElementType;
@@ -59,8 +60,10 @@ export default function SettingsScreen() {
 	const router = useRouter();
 	const text = useColor("text");
 
-	function handleSignOut() {
-		authClient.signOut();
+	async function handleSignOut() {
+		await authClient.signOut();
+		await queryClient.invalidateQueries({ queryKey: ["session"] });
+		router.replace("/(auth)");
 	}
 
 	return (

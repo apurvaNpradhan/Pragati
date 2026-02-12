@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/field";
 import { GitHubIcon, GoogleIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
+import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { useModal } from "@/stores/modal-store";
@@ -75,6 +76,10 @@ export default function SignInForm({
 					throw error;
 				}
 
+				useOnboardingStore.setState({
+					profileCompleted: false,
+					step1Completed: false,
+				});
 				await queryClient.refetchQueries(sessionQueryOptions);
 				navigate({ to: "/home" });
 				return resData;
