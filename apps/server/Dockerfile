@@ -9,7 +9,7 @@ WORKDIR /build
 RUN corepack enable
 
 # Copy root workspace files
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml  ./
 
 # Copy packages (shared libs)
 COPY packages ./packages
