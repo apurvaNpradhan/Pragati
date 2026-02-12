@@ -17,9 +17,14 @@ services:
       - RESEND_API_KEY=${RESEND_API_KEY}
       - RESEND_EMAIL_SENDER_NAME=${RESEND_EMAIL_SENDER_NAME}
       - RESEND_EMAIL_SENDER_ADDRESS=${RESEND_EMAIL_SENDER_ADDRESS}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GITHUB_CLIENT_ID=${GITHUB_CLIENT_ID}
+      - GITHUB_CLIENT_SECRET=${GITHUB_CLIENT_SECRET}
+
     restart: unless-stopped
     networks:
       - zenkai-network
+
 networks:
   zenkai-network:
-    driver: bridge
