@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TeleportHeader } from "@/components/layout/header-context";
 import MainLayout from "@/components/layout/main-layout";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { VideoUploadDemo } from "@/features/videos/components/video-upload-demo";
 
 export const Route = createFileRoute("/(authenticated)/(app)/home")({
 	component: RouteComponent,
@@ -14,7 +13,7 @@ function RouteComponent() {
 			<TeleportHeader>
 				<Header />
 			</TeleportHeader>
-			<VideoUploadDemo />
+			Hello "/(app)/home"!
 		</MainLayout>
 	);
 }

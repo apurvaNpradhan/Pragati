@@ -31,12 +31,6 @@ export function generateUniqueFilename(originalFilename: string): string {
 }
 
 export function getPublicUrl(key: string): string {
-	if (env.R2_PUBLIC_URL) {
-		const baseUrl = env.R2_PUBLIC_URL.endsWith("/")
-			? env.R2_PUBLIC_URL.slice(0, -1)
-			: env.R2_PUBLIC_URL;
-		return `${baseUrl}/${key}`;
-	}
 	return `https://${R2_BUCKET_NAME}.${env.R2_ACCOUNT_ID}.r2.dev/${key}`;
 }
 
