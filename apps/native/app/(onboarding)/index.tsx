@@ -5,12 +5,12 @@ export default function OnboardingIndex() {
 	const { profileCompleted, step1Completed } = useOnboardingStore.getState();
 
 	if (!profileCompleted) {
-		return <Redirect href={"/setup-profile" as any} />;
+		return <Redirect href={"/setup-profile"} />;
 	}
 
 	if (!step1Completed) {
-		return <Redirect href={"/step-1" as any} />;
+		return <Redirect href={"/step-1"} />;
 	}
 
-	return <Redirect href={"/complete" as any} />;
+	return <Redirect href={"/complete"} />;
 }

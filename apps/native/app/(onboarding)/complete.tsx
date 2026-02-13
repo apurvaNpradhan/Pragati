@@ -24,9 +24,9 @@ export default function CompleteScreen() {
 	useEffect(() => {
 		if (!useOnboardingStore.persist.hasHydrated()) return;
 		if (!profileCompleted) {
-			router.replace("/setup-profile" as any);
+			router.replace("/setup-profile");
 		} else if (!step1Completed) {
-			router.replace("/step-1" as any);
+			router.replace("/step-1");
 		}
 	}, [profileCompleted, step1Completed, router]);
 
