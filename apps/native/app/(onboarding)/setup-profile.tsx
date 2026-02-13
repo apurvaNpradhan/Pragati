@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { Camera } from "lucide-react-native";
 import { useEffect, useState } from "react";
@@ -13,6 +14,9 @@ import { useToast } from "@/components/ui/toast";
 import { View } from "@/components/ui/view";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
+import { getR2ImageUrl } from "@/lib/get-r2-image-url";
+import { uploadImagePresigned } from "@/lib/upload-presigned";
+import { queryClient } from "@/utils/trpc";
 
 export default function SetupProfileScreen() {
 	const router = useRouter();
@@ -35,12 +39,19 @@ export default function SetupProfileScreen() {
 	const {
 		control,
 		handleSubmit,
+		reset,
 		formState: { errors },
 	} = useForm({
 		defaultValues: {
 			name: user?.name || "",
 		},
 	});
+
+	useEffect(() => {
+		if (user?.name) {
+			reset({ name: user.name });
+		}
+	}, [user?.name, reset]);
 
 	const onSubmit = async (data: { name: string }) => {
 		if (!data.name) {
@@ -70,11 +81,44 @@ export default function SetupProfileScreen() {
 		}
 	};
 
-	const handleAvatarPress = () => {
-		toast({
-			title: "Coming Soon",
-			description: "Avatar upload will be available in the next update.",
-		});
+	const handleAvatarPress = async () => {
+		try {
+			const result = await ImagePicker.launchImageLibraryAsync({
+				mediaTypes: ["images"],
+				allowsEditing: true,
+				aspect: [1, 1],
+				quality: 1,
+			});
+
+			if (!result.canceled && result.assets[0]) {
+				const asset = result.assets[0];
+				setIsUpdating(true);
+
+				if (asset.file) {
+					const { key } = await uploadImagePresigned(asset.file);
+
+					await authClient.updateUser({
+						image: key,
+					});
+				}
+
+				await queryClient.invalidateQueries({ queryKey: ["session"] });
+
+				toast({
+					title: "Success",
+					description: "Avatar updated successfully",
+				});
+			}
+		} catch (error) {
+			console.error("Error picking/uploading image:", error);
+			toast({
+				title: "Error",
+				description: "Failed to upload avatar",
+				variant: "error",
+			});
+		} finally {
+			setIsUpdating(false);
+		}
 	};
 
 	return (
@@ -93,7 +137,7 @@ export default function SetupProfileScreen() {
 					<Pressable onPress={handleAvatarPress} style={styles.avatarContainer}>
 						<Avatar size={100}>
 							{user?.image ? (
-								<AvatarImage source={{ uri: user.image }} />
+								<AvatarImage source={{ uri: getR2ImageUrl(user.image) }} />
 							) : (
 								<AvatarFallback
 									style={{ backgroundColor: "rgba(113, 113, 122, 0.1)" }}

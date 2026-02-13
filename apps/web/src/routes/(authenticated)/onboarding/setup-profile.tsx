@@ -17,6 +17,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
+import { getR2ImageUrl } from "@/lib/get-r2-image-url";
+import { uploadImagePresigned } from "@/lib/upload-presigned";
 import { cn } from "@/lib/utils";
 import { trpc } from "@/utils/trpc";
 
@@ -35,7 +37,10 @@ function RouteComponent() {
 	const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	const { mutateAsync: upload } = useMutation(trpc.upload.mutationOptions());
+	const { mutateAsync: upload } = useMutation(
+		trpc.upload.getPresignedUrl.mutationOptions(),
+	);
+	let avatarImageKey = user?.image;
 
 	const profileCompleted = useOnboardingStore(
 		(state) => state.profileCompleted,
@@ -53,11 +58,11 @@ function RouteComponent() {
 
 		setIsUploadingAvatar(true);
 		try {
-			const { url } = await upload({ file });
-			const absoluteUrl = `${env.VITE_SERVER_URL}${url}`;
+			const { key } = await uploadImagePresigned(file);
+			avatarImageKey = key;
 
 			await authClient.updateUser({
-				image: absoluteUrl,
+				image: key,
 			});
 			toast.success("Avatar updated successfully");
 			await refetch();
@@ -81,6 +86,7 @@ function RouteComponent() {
 		try {
 			await authClient.updateUser({
 				name: name.trim(),
+				image: avatarImageKey,
 			});
 			useOnboardingStore.setState({ profileCompleted: true });
 			navigate({ to: "/onboarding/step-1", replace: true });
@@ -109,7 +115,7 @@ function RouteComponent() {
 						<div className="flex flex-col items-center justify-center gap-4">
 							<div className="group relative">
 								<Avatar className="h-24 w-24 ring-2 ring-muted ring-offset-2 ring-offset-background">
-									<AvatarImage src={user?.image || ""} />
+									<AvatarImage src={getR2ImageUrl(avatarImageKey || "")} />
 									<AvatarFallback className="text-2xl">
 										{name?.charAt(0) || user?.email?.charAt(0) || "U"}
 									</AvatarFallback>

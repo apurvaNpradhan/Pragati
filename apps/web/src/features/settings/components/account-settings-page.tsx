@@ -31,6 +31,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Status, StatusIndicator, StatusLabel } from "@/components/ui/status";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
+import { getR2ImageUrl } from "@/lib/get-r2-image-url";
+import { uploadImagePresigned } from "@/lib/upload-presigned";
 import { cn } from "@/lib/utils";
 import { useModal } from "@/stores/modal-store";
 import { trpc } from "@/utils/trpc";
@@ -176,8 +178,6 @@ export function AccountSettingsPage() {
 	const [isUpdatingName, setIsUpdatingName] = useState(false);
 	const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
 
-	const { mutateAsync: upload } = useMutation(trpc.upload.mutationOptions());
-
 	const handleUpdateName = async () => {
 		if (!name || name === user?.name) return;
 		setIsUpdatingName(true);
@@ -206,11 +206,9 @@ export function AccountSettingsPage() {
 
 		setIsUploadingAvatar(true);
 		try {
-			const { url } = await upload({ file });
-			const absoluteUrl = `${env.VITE_SERVER_URL}${url}`;
-
+			const { key } = await uploadImagePresigned(file);
 			await authClient.updateUser({
-				image: absoluteUrl,
+				image: key,
 			});
 			toast.success("Avatar updated successfully");
 			refetch();
@@ -243,7 +241,7 @@ export function AccountSettingsPage() {
 					<ItemActions>
 						<div className="group relative cursor-pointer">
 							<Avatar className="h-10 w-10">
-								<AvatarImage src={user?.image || ""} />
+								<AvatarImage src={getR2ImageUrl(user?.image || "") || ""} />
 								<AvatarFallback className="text-lg">
 									{user?.name?.charAt(0) || "U"}
 								</AvatarFallback>

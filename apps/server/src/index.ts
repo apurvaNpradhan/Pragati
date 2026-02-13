@@ -1,4 +1,5 @@
 import fastifyCors from "@fastify/cors";
+import multipart from "@fastify/multipart";
 import {
 	type FastifyTRPCPluginOptions,
 	fastifyTRPCPlugin,
@@ -19,9 +20,16 @@ const baseCorsConfig = {
 
 const fastify = Fastify({
 	logger: true,
+	maxParamLength: 5000,
 });
 
 fastify.register(fastifyCors, baseCorsConfig);
+await fastify.register(multipart, {
+	limits: {
+		fileSize: 100 * 1024 * 1024,
+		files: 10,
+	},
+});
 
 fastify.route({
 	method: ["GET", "POST"],
