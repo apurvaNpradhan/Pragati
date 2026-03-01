@@ -1,5 +1,5 @@
 {
-	"name": "@zenkai/db",
+	"name": "@pragati/db",
 	"type": "module",
 	"exports": {
 		".": {
@@ -13,21 +13,27 @@
 		"db:push": "drizzle-kit push",
 		"db:generate": "drizzle-kit generate",
 		"db:studio": "drizzle-kit studio",
-		"db:migrate": "drizzle-kit migrate"
+		"db:migrate": "drizzle-kit migrate",
+		"db:seed": "tsx src/seed.ts",
+		"db:seed:templates": "tsx src/seed-templates.ts"
 	},
 	"dependencies": {
-		"@zenkai/env": "workspace:*",
+		"@pragati/env": "workspace:*",
+		"@pragati/shared": "workspace:*",
+		"csv-parse": "^6.1.0",
 		"dotenv": "catalog:",
 		"drizzle-orm": "^0.45.1",
 		"drizzle-zod": "^0.8.3",
+		"nanoid": "^5.1.6",
 		"pg": "^8.17.1",
 		"uuid": "^13.0.0",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@types/pg": "^8.16.0",
-		"@zenkai/config": "workspace:*",
+		"@pragati/config": "workspace:*",
 		"drizzle-kit": "^0.31.8",
+		"tsx": "^4.21.0",
 		"typescript": "catalog:"
 	}
 }

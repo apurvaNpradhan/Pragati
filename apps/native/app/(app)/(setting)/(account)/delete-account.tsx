@@ -51,7 +51,7 @@ export default function DeleteAccountScreen() {
 		setIsLoading(true);
 		try {
 			const { data, error } = await authClient.deleteUser({
-				callbackURL: "zenkai://goodbye",
+				callbackURL: "pragati://goodbye",
 			});
 
 			if (error) {

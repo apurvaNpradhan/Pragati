@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,10 +17,14 @@ function RouteComponent() {
 	const profileCompleted = useOnboardingStore(
 		(state) => state.profileCompleted,
 	);
-	const step1Completed = useOnboardingStore((state) => state.step1Completed);
-	const form = useForm({});
+	const name = useOnboardingStore((state) => state.name);
+	const slug = useOnboardingStore((state) => state.slug);
+	const reset = useOnboardingStore((state) => state.reset);
+	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	const onSubmit = async () => {
+	const onSubmit = async (e: React.FormEvent) => {
+		e.preventDefault();
+		setIsSubmitting(true);
 		try {
 			await authClient.updateUser({
 				onboardingCompleted: new Date(),
@@ -35,10 +39,16 @@ function RouteComponent() {
 			});
 
 			toast.success("Onboarding completed successfully");
-
-			navigate({ to: "/home", replace: true });
-		} catch {
-			toast.error("Failed to complete onboarding");
+			reset();
+			navigate({ to: "/$slug/home", params: { slug: slug! }, replace: true });
+		} catch (error) {
+			const message =
+				error instanceof Error
+					? error.message
+					: "Failed to complete onboarding";
+			toast.error(message);
+		} finally {
+			setIsSubmitting(false);
 		}
 	};
 
@@ -46,25 +56,29 @@ function RouteComponent() {
 		if (!useOnboardingStore.persist.hasHydrated()) return;
 		if (!profileCompleted) {
 			navigate({ to: "/onboarding/setup-profile", replace: true });
-		} else if (!step1Completed) {
-			navigate({ to: "/onboarding/step-1", replace: true });
+		} else if (!name || !slug) {
+			navigate({ to: "/onboarding/workspace", replace: true });
 		}
-	}, [profileCompleted, step1Completed, navigate]);
+	}, [profileCompleted, name, slug, navigate]);
 
 	return (
 		<div className="flex h-svh w-full items-center justify-center">
 			<Card className="w-full max-w-md">
 				<CardContent>
-					<form
-						onSubmit={form.handleSubmit(onSubmit)}
-						className="flex flex-col gap-4"
-					>
+					<form onSubmit={onSubmit} className="flex flex-col gap-4">
 						<Button
 							type="submit"
 							className="mt-4 w-full"
-							disabled={form.formState.isSubmitting}
+							disabled={isSubmitting}
 						>
-							Finish onboarding
+							{isSubmitting ? (
+								<>
+									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+									Completing...
+								</>
+							) : (
+								"Finish onboarding"
+							)}
 						</Button>
 					</form>
 				</CardContent>

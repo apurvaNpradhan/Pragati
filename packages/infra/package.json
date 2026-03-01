@@ -1,5 +1,5 @@
 {
-	"name": "@zenkai/infra",
+	"name": "@pragati/infra",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -12,7 +12,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@zenkai/config": "workspace:*",
+		"@pragati/config": "workspace:*",
 		"alchemy": "catalog:",
 		"typescript": "catalog:"
 	}

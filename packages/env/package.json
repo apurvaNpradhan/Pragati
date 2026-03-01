@@ -1,5 +1,5 @@
 {
-	"name": "@zenkai/env",
+	"name": "@pragati/env",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -15,8 +15,8 @@
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
-		"@zenkai/config": "workspace:*",
-		"@zenkai/infra": "workspace:*",
+		"@pragati/config": "workspace:*",
+		"@pragati/infra": "workspace:*",
 		"typescript": "catalog:"
 	}
 }

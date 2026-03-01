@@ -1,0 +1,197 @@
+import type React from "react";
+import type { SelectorItem } from "@/components/common/selector/generic-selector";
+import { GenericSelector } from "@/components/common/selector/generic-selector";
+
+interface IconProps extends React.SVGProps<SVGSVGElement> {
+	className?: string;
+	style?: React.CSSProperties;
+}
+
+const NoPriorityIcon = ({ className, style, ...props }: IconProps) => (
+	<svg
+		width="16"
+		height="16"
+		viewBox="0 0 16 16"
+		fill="currentColor"
+		className={className}
+		style={style}
+		aria-label="No Priority"
+		role="img"
+		focusable="false"
+		xmlns="http://www.w3.org/2000/svg"
+		{...props}
+	>
+		<rect x="1.5" y="7.25" width="3" height="1.5" rx="0.5" opacity="0.9" />
+		<rect x="6.5" y="7.25" width="3" height="1.5" rx="0.5" opacity="0.9" />
+		<rect x="11.5" y="7.25" width="3" height="1.5" rx="0.5" opacity="0.9" />
+	</svg>
+);
+
+const UrgentPriorityIcon = ({ className, style, ...props }: IconProps) => (
+	<svg
+		width="16"
+		height="16"
+		viewBox="0 0 16 16"
+		fill="currentColor"
+		className={className}
+		style={style}
+		aria-label="Urgent Priority"
+		role="img"
+		focusable="false"
+		xmlns="http://www.w3.org/2000/svg"
+		{...props}
+	>
+		<path d="M3 1C1.91067 1 1 1.91067 1 3V13C1 14.0893 1.91067 15 3 15H13C14.0893 15 15 14.0893 15 13V3C15 1.91067 14.0893 1 13 1H3ZM7 4L9 4L8.75391 8.99836H7.25L7 4ZM9 11C9 11.5523 8.55228 12 8 12C7.44772 12 7 11.5523 7 11C7 10.4477 7.44772 10 8 10C8.55228 10 9 10.4477 9 11Z" />
+	</svg>
+);
+
+const HighPriorityIcon = ({ className, style, ...props }: IconProps) => (
+	<svg
+		width="16"
+		height="16"
+		viewBox="0 0 16 16"
+		fill="currentColor"
+		className={className}
+		style={style}
+		aria-label="High Priority"
+		role="img"
+		focusable="false"
+		xmlns="http://www.w3.org/2000/svg"
+		{...props}
+	>
+		<rect x="1.5" y="8" width="3" height="6" rx="1" />
+		<rect x="6.5" y="5" width="3" height="9" rx="1" />
+		<rect x="11.5" y="2" width="3" height="12" rx="1" />
+	</svg>
+);
+
+const MediumPriorityIcon = ({ className, style, ...props }: IconProps) => (
+	<svg
+		width="16"
+		height="16"
+		viewBox="0 0 16 16"
+		fill="currentColor"
+		className={className}
+		style={style}
+		aria-label="Medium Priority"
+		role="img"
+		focusable="false"
+		xmlns="http://www.w3.org/2000/svg"
+		{...props}
+	>
+		<rect x="1.5" y="8" width="3" height="6" rx="1" />
+		<rect x="6.5" y="5" width="3" height="9" rx="1" />
+		<rect x="11.5" y="2" width="3" height="12" rx="1" fillOpacity="0.4" />
+	</svg>
+);
+
+const LowPriorityIcon = ({ className, style, ...props }: IconProps) => (
+	<svg
+		width="16"
+		height="16"
+		viewBox="0 0 16 16"
+		fill="currentColor"
+		className={className}
+		style={style}
+		aria-label="Low Priority"
+		role="img"
+		focusable="false"
+		xmlns="http://www.w3.org/2000/svg"
+		{...props}
+	>
+		<rect x="1.5" y="8" width="3" height="6" rx="1" />
+		<rect x="6.5" y="5" width="3" height="9" rx="1" fillOpacity="0.4" />
+		<rect x="11.5" y="2" width="3" height="12" rx="1" fillOpacity="0.4" />
+	</svg>
+);
+
+export const priorities: SelectorItem<number>[] = [
+	{
+		id: "no-priority",
+		name: "No priority",
+		value: 0,
+		icon: NoPriorityIcon,
+		color: "#B3B1AD",
+	},
+	{
+		id: "urgent",
+		name: "Urgent",
+		value: 4,
+		icon: UrgentPriorityIcon,
+		color: "#F07178",
+	},
+	{
+		id: "high",
+		name: "High",
+		value: 3,
+		icon: HighPriorityIcon,
+		color: "#FFB454",
+	},
+	{
+		id: "medium",
+		name: "Medium",
+		value: 2,
+		icon: MediumPriorityIcon,
+		color: "#E6B450",
+	},
+	{
+		id: "low",
+		name: "Low",
+		value: 1,
+		icon: LowPriorityIcon,
+		color: "#C2D94C",
+	},
+];
+
+interface PrioritySelectorProps {
+	project?: {
+		publicId: string;
+		priority: number;
+	};
+	value?: number;
+	onChange?: (priority: number) => void;
+	showLabel?: boolean;
+	className?: string;
+	variant?: "default" | "soft";
+	size?: "default" | "sm" | "lg" | "icon" | "icon-xs";
+}
+
+export function PrioritySelector({
+	project,
+	value,
+	onChange,
+	showLabel = false,
+	className,
+	variant = "default",
+	size = "sm",
+}: PrioritySelectorProps) {
+	const handlePriorityChange = (priority: number) => {
+		onChange?.(priority);
+	};
+
+	const currentPriority = value ?? project?.priority;
+
+	return (
+		<GenericSelector
+			indexFromZero={true}
+			items={priorities}
+			value={currentPriority}
+			onValueChange={handlePriorityChange}
+			getId={(item) => item.value}
+			getLabel={(item) => item.name}
+			renderIcon={(item, iconSize) =>
+				item.icon && (
+					<item.icon
+						className="shrink-0"
+						style={{ color: item.color, width: iconSize, height: iconSize }}
+					/>
+				)
+			}
+			showLabel={showLabel}
+			placeholder="Priority"
+			className={className}
+			variant={variant}
+			size={size}
+		/>
+	);
+}

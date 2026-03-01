@@ -1,18 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SettingLayout from "@/components/layout/setting-layout";
-import { AccountSettingsPage } from "@/features/settings/components/account-settings-page";
+import { PreferencesForm } from "@/features/settings/components/preferences-form";
+
 export const Route = createFileRoute(
-	"/(authenticated)/settings/account/profile/",
+	"/(authenticated)/(app)/$slug/settings/account/preferences/",
 )({
 	component: RouteComponent,
 	head: () => ({
 		meta: [
 			{
 				name: "description",
-				content: "Account Settings",
+				content: "Preferences",
 			},
 			{
-				title: "Account Settings",
+				title: "Preferences",
 			},
 		],
 	}),
@@ -22,8 +23,8 @@ function RouteComponent() {
 	return (
 		<SettingLayout>
 			<div className="mx-auto mt-15 flex max-w-4xl flex-col gap-7 p-6">
-				<span className="font-semibold text-3xl">Account Settings</span>
-				<AccountSettingsPage />
+				<span className="font-bold text-3xl">Preferences</span>
+				<PreferencesForm />
 			</div>
 		</SettingLayout>
 	);

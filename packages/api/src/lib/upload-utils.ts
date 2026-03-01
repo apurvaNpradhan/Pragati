@@ -1,5 +1,5 @@
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { env } from "@zenkai/env/server";
+import { env } from "@pragati/env/server";
 import crypto from "crypto";
 import path from "path";
 import { R2_BUCKET_NAME, r2Client } from "./r2-client";

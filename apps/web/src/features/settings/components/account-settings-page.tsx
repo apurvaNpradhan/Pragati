@@ -1,10 +1,10 @@
+import { env } from "@pragati/env/web";
 import {
 	useMutation,
 	useQuery,
 	useQueryClient,
 	useSuspenseQuery,
 } from "@tanstack/react-query";
-import { env } from "@zenkai/env/web";
 import {
 	Camera,
 	ChevronRight,
@@ -31,7 +31,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Status, StatusIndicator, StatusLabel } from "@/components/ui/status";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
-import { getR2ImageUrl } from "@/lib/get-r2-image-url";
+import { getImageUrl } from "@/lib/get-r2-image-url";
 import { uploadImagePresigned } from "@/lib/upload-presigned";
 import { cn } from "@/lib/utils";
 import { useModal } from "@/stores/modal-store";
@@ -241,7 +241,7 @@ export function AccountSettingsPage() {
 					<ItemActions>
 						<div className="group relative cursor-pointer">
 							<Avatar className="h-10 w-10">
-								<AvatarImage src={getR2ImageUrl(user?.image || "") || ""} />
+								<AvatarImage src={getImageUrl(user?.image || "") || ""} />
 								<AvatarFallback className="text-lg">
 									{user?.name?.charAt(0) || "U"}
 								</AvatarFallback>

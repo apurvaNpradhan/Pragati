@@ -1,9 +1,10 @@
+import type { AppRouter } from "@pragati/api/routers/index";
+import { env } from "@pragati/env/web";
 import { QueryCache, QueryClient } from "@tanstack/react-query";
 import { createTRPCClient, httpBatchLink } from "@trpc/client";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
-import type { AppRouter } from "@zenkai/api/routers/index";
-import { env } from "@zenkai/env/web";
 import { toast } from "sonner";
+import superjson from "superjson";
 
 export const queryClient = new QueryClient({
 	queryCache: new QueryCache({
@@ -22,6 +23,7 @@ export const trpcClient = createTRPCClient<AppRouter>({
 	links: [
 		httpBatchLink({
 			url: `${env.VITE_SERVER_URL}/trpc`,
+			transformer: superjson,
 			fetch(url, options) {
 				return fetch(url, {
 					...options,

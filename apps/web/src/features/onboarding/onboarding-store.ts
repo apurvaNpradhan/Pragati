@@ -3,21 +3,32 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 export const onboardingSchema = z.object({
-	step1Completed: z.boolean().default(false),
+	name: z.string().min(2, {
+		message: "Workspace name must be at least 2 characters.",
+	}),
+	slug: z.string().min(2, {
+		message: "Slug must be at least 2 characters.",
+	}),
+	logo: z.string().optional(),
+
 	profileCompleted: z.boolean().default(false),
 });
 
 export type OnboardingSchema = z.infer<typeof onboardingSchema>;
 type OnboardingState = Partial<OnboardingSchema> & {
 	setData: (data: Partial<OnboardingSchema>) => void;
+	reset: () => void;
 };
 
 export const useOnboardingStore = create<OnboardingState>()(
 	persist(
-		(set) => ({
-			step1Completed: false,
+		(set, get, store) => ({
+			name: "",
+			slug: "",
+			logo: "",
 			profileCompleted: false,
 			setData: (data) => set(data),
+			reset: () => set(store.getInitialState()),
 		}),
 		{
 			name: "onboarding-storage",

@@ -14,7 +14,7 @@ import { useToast } from "@/components/ui/toast";
 import { View } from "@/components/ui/view";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
-import { getR2ImageUrl } from "@/lib/get-r2-image-url";
+import { getImageUrl } from "@/lib/get-r2-image-url";
 import { uploadImagePresigned } from "@/lib/upload-presigned";
 import { queryClient } from "@/utils/trpc";
 
@@ -95,7 +95,7 @@ export default function SetupProfileScreen() {
 				setIsUpdating(true);
 
 				if (asset.file) {
-					const { key } = await uploadImagePresigned(asset.file);
+					const { key } = await uploadImagePresigned(asset);
 
 					await authClient.updateUser({
 						image: key,
@@ -137,7 +137,7 @@ export default function SetupProfileScreen() {
 					<Pressable onPress={handleAvatarPress} style={styles.avatarContainer}>
 						<Avatar size={100}>
 							{user?.image ? (
-								<AvatarImage source={{ uri: getR2ImageUrl(user.image) }} />
+								<AvatarImage source={{ uri: getImageUrl(user.image) }} />
 							) : (
 								<AvatarFallback
 									style={{ backgroundColor: "rgba(113, 113, 122, 0.1)" }}

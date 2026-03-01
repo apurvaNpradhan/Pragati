@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { env } from "@zenkai/env/web";
+import { env } from "@pragati/env/web";
 import { Loader2Icon, MailIcon } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";

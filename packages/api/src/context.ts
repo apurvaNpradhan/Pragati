@@ -1,6 +1,5 @@
+import { auth } from "@pragati/auth";
 import type { CreateFastifyContextOptions } from "@trpc/server/adapters/fastify";
-
-import { auth } from "@zenkai/auth";
 import { fromNodeHeaders } from "better-auth/node";
 
 export async function createContext({ req, res }: CreateFastifyContextOptions) {

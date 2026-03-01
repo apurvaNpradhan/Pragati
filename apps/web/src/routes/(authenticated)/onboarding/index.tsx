@@ -4,7 +4,7 @@ import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 export const Route = createFileRoute("/(authenticated)/onboarding/")({
 	component: RouteComponent,
 	beforeLoad: async () => {
-		const { profileCompleted, step1Completed } = useOnboardingStore.getState();
+		const { profileCompleted, name, slug } = useOnboardingStore.getState();
 
 		if (!profileCompleted) {
 			throw redirect({
@@ -12,9 +12,9 @@ export const Route = createFileRoute("/(authenticated)/onboarding/")({
 			});
 		}
 
-		if (!step1Completed) {
+		if (!name || !slug) {
 			throw redirect({
-				to: "/onboarding/step-1",
+				to: "/onboarding/workspace",
 			});
 		}
 

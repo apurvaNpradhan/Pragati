@@ -7,6 +7,10 @@ export const MODAL_TYPES = [
 	"DELETE_ACCOUNT",
 	"UPDATE_EMAIL",
 	"UPDATE_PASSWORD",
+	"NEW_WORKSPACE",
+	"DELETE_WORKSPACE",
+	"NEW_PROJECT",
+	"DELETE_PROJECT",
 ] as const;
 
 export type ModalType = (typeof MODAL_TYPES)[number];

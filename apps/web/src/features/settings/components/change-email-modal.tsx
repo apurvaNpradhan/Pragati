@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { env } from "@pragati/env/web";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { env } from "@zenkai/env/web";
 import { Loader2, Mail } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";

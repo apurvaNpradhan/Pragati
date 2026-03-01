@@ -7,6 +7,11 @@ export const Route = createFileRoute("/(authenticated)/(app)")({
 	beforeLoad: async ({ context }) => {
 		if (!context?.session?.user?.onboardingCompleted)
 			throw redirect({ to: "/onboarding" });
+		if (
+			context.session.user.onboardingCompleted &&
+			!context.session.session.activeOrganization?.id
+		)
+			throw redirect({ to: "/onboarding/complete" });
 	},
 	component: RouteComponent,
 });

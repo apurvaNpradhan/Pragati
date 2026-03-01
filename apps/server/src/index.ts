@@ -1,13 +1,20 @@
 import fastifyCors from "@fastify/cors";
+
+// Global BigInt serialization fix
+// @ts-expect-error - polyfilling BigInt
+BigInt.prototype.toJSON = function () {
+	return this.toString();
+};
+
 import multipart from "@fastify/multipart";
+import { createContext } from "@pragati/api/context";
+import { type AppRouter, appRouter } from "@pragati/api/routers/index";
+import { auth } from "@pragati/auth";
+import { env } from "@pragati/env/server";
 import {
 	type FastifyTRPCPluginOptions,
 	fastifyTRPCPlugin,
 } from "@trpc/server/adapters/fastify";
-import { createContext } from "@zenkai/api/context";
-import { type AppRouter, appRouter } from "@zenkai/api/routers/index";
-import { auth } from "@zenkai/auth";
-import { env } from "@zenkai/env/server";
 import Fastify from "fastify";
 
 const baseCorsConfig = {

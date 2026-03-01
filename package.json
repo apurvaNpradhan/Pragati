@@ -1,5 +1,5 @@
 {
-	"name": "zenkai",
+	"name": "pragati",
 	"private": true,
 	"workspaces": [
 		"apps/*",
@@ -13,17 +13,17 @@
 		"dev:native": "turbo -F native dev",
 		"dev:web": "turbo -F web dev",
 		"dev:server": "turbo -F server dev",
-		"db:push": "turbo -F @zenkai/db db:push",
-		"db:studio": "turbo -F @zenkai/db db:studio",
-		"db:generate": "turbo -F @zenkai/db db:generate",
-		"db:migrate": "turbo -F @zenkai/db db:migrate",
-		"deploy": "turbo -F @zenkai/infra deploy",
-		"destroy": "turbo -F @zenkai/infra destroy",
+		"db:push": "turbo -F @pragati/db db:push",
+		"db:studio": "turbo -F @pragati/db db:studio",
+		"db:generate": "turbo -F @pragati/db db:generate",
+		"db:migrate": "turbo -F @pragati/db db:migrate",
+		"deploy": "turbo -F @pragati/infra deploy",
+		"destroy": "turbo -F @pragati/infra destroy",
 		"check": "biome check --write .",
 		"prepare": "husky"
 	},
 	"dependencies": {
-		"@zenkai/env": "workspace:*",
+		"@pragati/env": "workspace:*",
 		"dotenv": "catalog:",
 		"zod": "catalog:"
 	},
@@ -31,7 +31,7 @@
 		"@biomejs/biome": "^2.2.0",
 		"@cloudflare/workers-types": "^4.20251213.0",
 		"@types/node": "catalog:",
-		"@zenkai/config": "workspace:*",
+		"@pragati/config": "workspace:*",
 		"husky": "^9.1.7",
 		"lint-staged": "^16.1.2",
 		"turbo": "^2.6.3",

@@ -1,15 +1,18 @@
 import { expo } from "@better-auth/expo";
-import { db } from "@zenkai/db";
-import * as schema from "@zenkai/db/schema/auth";
-import ChangeEmail from "@zenkai/email/changeEmail";
-import DeleteAccountEmail from "@zenkai/email/deleteAccount";
-import ResetPassword from "@zenkai/email/resetPassword";
-import VerifyEmail from "@zenkai/email/verifyEmail";
-import { env } from "@zenkai/env/server";
+import { db } from "@pragati/db";
+import * as authRepo from "@pragati/db/repository/auth.repo";
+import { projectStatusRepo } from "@pragati/db/repository/project-status.repo";
+import * as schema from "@pragati/db/schema/auth";
+import ChangeEmail from "@pragati/email/changeEmail";
+import DeleteAccountEmail from "@pragati/email/deleteAccount";
+import ResetPassword from "@pragati/email/resetPassword";
+import VerifyEmail from "@pragati/email/verifyEmail";
+import { env } from "@pragati/env/server";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { customSession } from "better-auth/plugins";
+import { customSession, organization } from "better-auth/plugins";
 import { Resend } from "resend";
+import { admin, member, owner } from "./permissions";
 
 const resend = new Resend(env.RESEND_API_KEY);
 export const auth = betterAuth({
@@ -20,7 +23,7 @@ export const auth = betterAuth({
 	}),
 	trustedOrigins: [
 		env.CORS_ORIGIN,
-		"zenkai://",
+		"pragati://",
 		...(env.NODE_ENV === "development"
 			? [
 					"exp://",
@@ -95,11 +98,27 @@ export const auth = betterAuth({
 			},
 		},
 	},
-
-	advanced: {
-		database: {
-			generateId: false,
+	databaseHooks: {
+		session: {
+			create: {
+				before: async (session) => {
+					const member = await authRepo.getMember(session.userId);
+					return {
+						data: {
+							...session,
+							...(member?.organization && {
+								activeOrganizationId: member?.organization.id,
+							}),
+						},
+					};
+				},
+			},
 		},
+	},
+	advanced: {
+		/* 		database: {
+			generateId: false,
+		}, */
 		defaultCookieAttributes: {
 			sameSite: "none",
 			secure: true,
@@ -121,15 +140,53 @@ export const auth = betterAuth({
 	},
 	baseURL: env.BETTER_AUTH_URL,
 	plugins: [
+		organization({
+			roles: {
+				owner,
+				admin,
+				member,
+			},
+			organizationHooks: {
+				afterCreateOrganization: async ({ organization, user }) => {
+					await Promise.all([
+						await projectStatusRepo.createDefault(db, {
+							organizationId: organization.id,
+							createdBy: user.id,
+						}),
+					]);
+				},
+			},
+		}),
 		expo(),
 		customSession(async ({ user, session }) => {
+			const activeOrganizationId = (session as any).activeOrganizationId;
+			let memberData = null;
+			if (activeOrganizationId) {
+				memberData = await authRepo.getMemberByOrganizationId(
+					user.id,
+					activeOrganizationId,
+				);
+			}
+
+			if (!memberData) {
+				memberData = await authRepo.getMember(user.id);
+			}
+
+			const activeOrganization = memberData?.organization
+				? {
+						id: memberData.organization.id,
+						slug: memberData.organization.slug,
+					}
+				: null;
+
 			return {
 				user: {
 					...user,
-					onboardingCompleted: user.onboardingCompleted,
+					onboardingCompleted: (user as any).onboardingCompleted,
 				},
 				session: {
 					...session,
+					activeOrganization,
 				},
 			};
 		}),

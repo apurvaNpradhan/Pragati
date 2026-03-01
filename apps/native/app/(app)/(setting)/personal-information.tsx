@@ -14,7 +14,7 @@ import { useToast } from "@/components/ui/toast";
 import { View } from "@/components/ui/view";
 import { useColor } from "@/hooks/useColor";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
-import { getR2ImageUrl } from "@/lib/get-r2-image-url";
+import { getImageUrl } from "@/lib/get-r2-image-url";
 import { uploadImagePresigned } from "@/lib/upload-presigned";
 import { queryClient } from "@/utils/trpc";
 
@@ -28,6 +28,7 @@ export default function PersonalInformationScreen() {
 	const { data: session } = useQuery(sessionQueryOptions);
 	const { warning, error: showError } = useToast();
 	const [isLoading, setIsLoading] = useState(false);
+	console.log(session?.user);
 
 	const {
 		control,
@@ -57,13 +58,11 @@ export default function PersonalInformationScreen() {
 				aspect: [1, 1],
 				quality: 1,
 			});
-
 			if (!result.canceled && result.assets[0]) {
 				const asset = result.assets[0];
 				setIsLoading(true);
-				if (asset.file) {
-					const { key } = await uploadImagePresigned(asset.file);
-
+				if (asset) {
+					const { key } = await uploadImagePresigned(asset);
 					await authClient.updateUser({
 						image: key,
 					});
@@ -83,7 +82,6 @@ export default function PersonalInformationScreen() {
 
 	const onSubmit = async ({ name }: FormValues) => {
 		const trimmed = name.trim();
-
 		if (!trimmed || trimmed === session?.user?.name) return;
 
 		setIsLoading(true);
@@ -111,7 +109,6 @@ export default function PersonalInformationScreen() {
 			setIsLoading(false);
 		}
 	};
-
 	return (
 		<SafeAreaView edges={["top"]} style={styles.safeArea}>
 			<View style={styles.container}>
@@ -135,7 +132,7 @@ export default function PersonalInformationScreen() {
 							<Avatar size={100}>
 								{session?.user?.image ? (
 									<AvatarImage
-										source={{ uri: getR2ImageUrl(session.user.image) }}
+										source={{ uri: getImageUrl(session.user.image) }}
 									/>
 								) : (
 									<AvatarFallback

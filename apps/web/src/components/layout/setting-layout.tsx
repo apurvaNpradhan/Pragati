@@ -1,5 +1,9 @@
 import React from "react";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import {
+	SidebarInset,
+	SidebarProvider,
+	SidebarTrigger,
+} from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { HeaderOutlet } from "./header-context";
@@ -42,21 +46,19 @@ export default function SettingLayout({
 
 	return (
 		<SidebarProvider>
-			<SettingSidebar />
-			<div className="h-svh w-full overflow-hidden lg:p-2">
+			<div className="flex h-full w-full flex-col items-center justify-start overflow-hidden">
 				{isMobile && <SidebarTrigger />}
-				<div className="flex h-full w-full flex-col items-center justify-start overflow-hidden bg-container lg:rounded-md lg:border">
-					{effectiveHeader}
-					<div
-						className={cn(
-							"w-full overflow-auto",
-							isEmptyHeader(effectiveHeader)
-								? "h-full"
-								: height[headersNumber as keyof typeof height],
-						)}
-					>
-						{children}
-					</div>
+				{effectiveHeader}
+				<div
+					className={cn(
+						"w-full overflow-auto",
+						isEmptyHeader(effectiveHeader)
+							? "h-full"
+							: height[headersNumber as keyof typeof height],
+					)}
+				>
+					<SettingSidebar />
+					{children}
 				</div>
 			</div>
 		</SidebarProvider>

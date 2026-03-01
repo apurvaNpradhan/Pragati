@@ -1,9 +1,10 @@
+import type { auth } from "@pragati/auth";
+import { env } from "@pragati/env/web";
 import { queryOptions } from "@tanstack/react-query";
-import type { auth } from "@zenkai/auth";
-import { env } from "@zenkai/env/web";
 import {
 	customSessionClient,
 	inferAdditionalFields,
+	organizationClient,
 } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
@@ -11,6 +12,7 @@ export const authClient = createAuthClient({
 	baseURL: env.VITE_SERVER_URL,
 	plugins: [
 		customSessionClient<typeof auth>(),
+		organizationClient(),
 		inferAdditionalFields<typeof auth>(),
 	],
 });
@@ -23,3 +25,8 @@ export const sessionQueryOptions = queryOptions({
 	},
 	staleTime: 24 * 60 * 60 * 1000,
 });
+export const workspacesQueryOptions = {
+	queryKey: ["workspaces"],
+	queryFn: () => authClient.organization.list(),
+	staleTime: 5 * 60 * 1000,
+};

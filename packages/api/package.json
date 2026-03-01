@@ -1,5 +1,5 @@
 {
-	"name": "@zenkai/api",
+	"name": "@pragati/api",
 	"type": "module",
 	"exports": {
 		".": {
@@ -13,17 +13,19 @@
 	"dependencies": {
 		"@aws-sdk/client-s3": "^3.988.0",
 		"@aws-sdk/s3-request-presigner": "^3.988.0",
+		"@pragati/auth": "workspace:*",
+		"@pragati/db": "workspace:*",
+		"@pragati/env": "workspace:*",
+		"@pragati/shared": "workspace:*",
 		"@trpc/client": "catalog:",
 		"@trpc/server": "catalog:",
-		"@zenkai/auth": "workspace:*",
-		"@zenkai/db": "workspace:*",
-		"@zenkai/env": "workspace:*",
 		"better-auth": "catalog:",
 		"dotenv": "catalog:",
+		"superjson": "^2.2.6",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@zenkai/config": "workspace:*",
+		"@pragati/config": "workspace:*",
 		"typescript": "catalog:"
 	}
 }

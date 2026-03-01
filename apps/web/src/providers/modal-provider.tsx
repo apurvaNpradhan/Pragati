@@ -1,22 +1,27 @@
 import * as React from "react";
 import Modal from "@/components/ui/modal";
 import { ForgotPasswordModal } from "@/features/auth/components/forms/forgot-password-modal";
+import { DeleteProjectModal } from "@/features/project/components/delete-project-modal";
+import NewProjectModal from "@/features/project/components/new-project-modal";
 import { ChangeEmailModal } from "@/features/settings/components/change-email-modal";
 import { DeleteAccountModal } from "@/features/settings/components/delete-account-modal";
 import { UpdatePasswordModal } from "@/features/settings/components/update-password-modal";
+import { DeleteWorkspaceModal } from "@/features/workspace/components/delete-workspace-modal";
+import NewWorkspaceModal from "@/features/workspace/components/new-workspace-modal";
 import { type ModalType, useModal } from "@/stores/modal-store";
 
 export function ModalProvider() {
 	const modal = useModal();
 
-	const ModalRegistry: Record<
-		ModalType,
-		React.ComponentType<Record<string, unknown>>
-	> = {
+	const ModalRegistry: Record<ModalType, React.ComponentType<any>> = {
 		FORGOT_PASSWORD: ForgotPasswordModal,
 		UPDATE_PASSWORD: UpdatePasswordModal,
 		DELETE_ACCOUNT: DeleteAccountModal,
 		UPDATE_EMAIL: ChangeEmailModal,
+		NEW_WORKSPACE: NewWorkspaceModal,
+		DELETE_WORKSPACE: DeleteWorkspaceModal,
+		NEW_PROJECT: NewProjectModal,
+		DELETE_PROJECT: DeleteProjectModal,
 	};
 
 	if (modal.stack.length === 0) return null;

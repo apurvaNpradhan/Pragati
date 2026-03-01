@@ -1,0 +1,27 @@
+{
+	"name": "@pragati/shared",
+	"type": "module",
+	"exports": {
+		".": {
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"default": "./src/*.ts"
+		},
+		"./data": {
+			"default": "./src/data/index.ts"
+		},
+		"./constants": {
+			"default": "./src/constants/index.ts"
+		},
+		"./utill": {
+			"default": "./src/utill/index.ts"
+		}
+	},
+	"devDependencies": {
+		"@pragati/config": "workspace:*"
+	},
+	"dependencies": {
+		"fractional-indexing": "^3.2.0"
+	}
+}

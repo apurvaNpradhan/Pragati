@@ -53,7 +53,7 @@ export default function ChangeEmailScreen() {
 		try {
 			const { error } = await authClient.changeEmail({
 				newEmail: values.newEmail,
-				callbackURL: "zenkai://dashboard",
+				callbackURL: "pragati://dashboard",
 			});
 
 			if (error) {

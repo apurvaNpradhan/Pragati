@@ -5,7 +5,12 @@ export const Route = createFileRoute("/(authenticated)/onboarding")({
 	beforeLoad: async ({ context }) => {
 		// If user already completed onboarding, redirect to dashboard
 		if (context?.session?.user?.onboardingCompleted) {
-			throw redirect({ to: "/home" });
+			throw redirect({
+				to: "/$slug/home",
+				params: {
+					slug: context.session.session.activeOrganization?.slug ?? "",
+				},
+			});
 		}
 	},
 	component: OnboardingPage,

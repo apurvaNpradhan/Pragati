@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { authClient } from "@/lib/auth-client";
+import { getImageUrl } from "@/lib/get-r2-image-url";
 import { queryClient } from "@/utils/trpc";
 
 export function NavUser({ user }: { user: User }) {
@@ -27,7 +28,7 @@ export function NavUser({ user }: { user: User }) {
 				}
 			>
 				<Avatar className="h-8 w-8 rounded-full border">
-					<AvatarImage src={user.image ?? ""} alt={user.name} />
+					<AvatarImage src={getImageUrl(user.image ?? "")} alt={user.name} />
 					<AvatarFallback className="rounded-full">
 						{user.name
 							.split(" ")
@@ -48,7 +49,10 @@ export function NavUser({ user }: { user: User }) {
 				<DropdownMenuItem className="gap-2 p-2 font-medium">
 					<div className="flex size-6 items-center justify-center rounded-sm border">
 						<Avatar className="h-6 w-6 rounded-sm">
-							<AvatarImage src={user.image ?? ""} alt={user.name} />
+							<AvatarImage
+								src={getImageUrl(user.image ?? "")}
+								alt={user.name}
+							/>
 							<AvatarFallback className="rounded-sm">
 								{user.name
 									.split(" ")

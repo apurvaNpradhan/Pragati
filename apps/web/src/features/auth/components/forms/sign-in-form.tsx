@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { env } from "@pragati/env/web";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { env } from "@zenkai/env/web";
 import { EyeIcon, EyeOffIcon, Loader2Icon } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";

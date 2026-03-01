@@ -1,8 +1,8 @@
+import type { AppRouter } from "@pragati/api/routers/index";
+import { env } from "@pragati/env/native";
 import { QueryClient } from "@tanstack/react-query";
 import { createTRPCClient, httpBatchLink } from "@trpc/client";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
-import type { AppRouter } from "@zenkai/api/routers/index";
-import { env } from "@zenkai/env/native";
 import { Platform } from "react-native";
 
 import { authClient } from "@/lib/auth-client";

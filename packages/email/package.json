@@ -1,5 +1,5 @@
 {
-	"name": "@zenkai/email",
+	"name": "@pragati/email",
 	"version": "1.0.0",
 	"private": true,
 	"description": "",
@@ -15,7 +15,7 @@
 		"./deleteAccount": "./emails/delete-account.tsx"
 	},
 	"devDependencies": {
-		"@zenkai/config": "workspace:*",
+		"@pragati/config": "workspace:*",
 		"@react-email/preview-server": "5.2.8",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",

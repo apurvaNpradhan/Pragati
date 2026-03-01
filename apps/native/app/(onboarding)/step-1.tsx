@@ -37,7 +37,7 @@ export default function Step1Screen() {
 		<SafeAreaView edges={["top"]} style={{ flex: 1 }}>
 			<View style={styles.container}>
 				<Text variant="title" style={{ textAlign: "center" }}>
-					Welcome to Zenkai
+					Welcome to pragati
 				</Text>
 				<Button
 					onPress={form.handleSubmit(onSubmit)}

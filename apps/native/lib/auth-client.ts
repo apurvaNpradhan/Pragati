@@ -1,7 +1,7 @@
 import { expoClient } from "@better-auth/expo/client";
+import type { auth } from "@pragati/auth";
+import { env } from "@pragati/env/native";
 import { queryOptions } from "@tanstack/react-query";
-import type { auth } from "@zenkai/auth";
-import { env } from "@zenkai/env/native";
 import {
 	customSessionClient,
 	inferAdditionalFields,

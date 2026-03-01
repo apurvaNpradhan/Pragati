@@ -1,6 +1,6 @@
+import { env } from "@pragati/env/web";
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { env } from "@zenkai/env/web";
 import { Camera, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
-import { getR2ImageUrl } from "@/lib/get-r2-image-url";
+import { getImageUrl } from "@/lib/get-r2-image-url";
 import { uploadImagePresigned } from "@/lib/upload-presigned";
 import { cn } from "@/lib/utils";
 import { trpc } from "@/utils/trpc";
@@ -48,7 +48,7 @@ function RouteComponent() {
 
 	useEffect(() => {
 		if (profileCompleted) {
-			navigate({ to: "/onboarding/step-1", replace: true });
+			navigate({ to: "/onboarding/workspace", replace: true });
 		}
 	}, [profileCompleted, navigate]);
 
@@ -89,7 +89,7 @@ function RouteComponent() {
 				image: avatarImageKey,
 			});
 			useOnboardingStore.setState({ profileCompleted: true });
-			navigate({ to: "/onboarding/step-1", replace: true });
+			navigate({ to: "/onboarding/workspace", replace: true });
 		} catch (error) {
 			const message =
 				error instanceof Error ? error.message : "Failed to update profile";
@@ -115,7 +115,7 @@ function RouteComponent() {
 						<div className="flex flex-col items-center justify-center gap-4">
 							<div className="group relative">
 								<Avatar className="h-24 w-24 ring-2 ring-muted ring-offset-2 ring-offset-background">
-									<AvatarImage src={getR2ImageUrl(avatarImageKey || "")} />
+									<AvatarImage src={getImageUrl(avatarImageKey || "")} />
 									<AvatarFallback className="text-2xl">
 										{name?.charAt(0) || user?.email?.charAt(0) || "U"}
 									</AvatarFallback>

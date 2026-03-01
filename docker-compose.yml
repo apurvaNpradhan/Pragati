@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: apps/server/Dockerfile
-    container_name: zenkai-server
+    container_name: pragati-server
     expose:
       - "3000"
     environment:
@@ -28,7 +28,7 @@ services:
 
     restart: unless-stopped
     networks:
-      - zenkai-network
+      - pragati-network
 
 networks:
-  zenkai-network:
+  pragati-network:

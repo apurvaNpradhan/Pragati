@@ -25,11 +25,11 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 	head: () => ({
 		meta: [
 			{
-				title: "zenkai",
+				title: "pragati",
 			},
 			{
 				name: "description",
-				content: "zenkai is a web application",
+				content: "pragati is a web application",
 			},
 		],
 		links: [
@@ -49,7 +49,7 @@ function RootComponent() {
 				attribute="class"
 				defaultTheme="dark"
 				disableTransitionOnChange
-				storageKey="zenkai-theme"
+				storageKey="pragati-theme"
 			>
 				<TooltipProvider>
 					<Outlet />

@@ -18,12 +18,20 @@ import { Route as publicGoodbyeRouteImport } from './routes/(public)/goodbye'
 import { Route as authenticatedOnboardingRouteRouteImport } from './routes/(authenticated)/onboarding/route'
 import { Route as authenticatedappRouteRouteImport } from './routes/(authenticated)/(app)/route'
 import { Route as authenticatedOnboardingIndexRouteImport } from './routes/(authenticated)/onboarding/index'
-import { Route as authenticatedOnboardingStep1RouteImport } from './routes/(authenticated)/onboarding/step-1'
+import { Route as authenticatedOnboardingWorkspaceRouteImport } from './routes/(authenticated)/onboarding/workspace'
 import { Route as authenticatedOnboardingSetupProfileRouteImport } from './routes/(authenticated)/onboarding/setup-profile'
 import { Route as authenticatedOnboardingCompleteRouteImport } from './routes/(authenticated)/onboarding/complete'
-import { Route as authenticatedappHomeRouteImport } from './routes/(authenticated)/(app)/home'
-import { Route as authenticatedSettingsAccountProfileIndexRouteImport } from './routes/(authenticated)/settings/account/profile/index'
-import { Route as authenticatedSettingsAccountPreferencesIndexRouteImport } from './routes/(authenticated)/settings/account/preferences/index'
+import { Route as authenticatedappSlugRouteRouteImport } from './routes/(authenticated)/(app)/$slug/route'
+import { Route as authenticatedappSlugHomeRouteImport } from './routes/(authenticated)/(app)/$slug/home'
+import { Route as authenticatedappSlugProjectsIndexRouteImport } from './routes/(authenticated)/(app)/$slug/projects/index'
+import { Route as authenticatedappSlugProjectsIdRouteRouteImport } from './routes/(authenticated)/(app)/$slug/projects/$id/route'
+import { Route as authenticatedappSlugProjectsIdIndexRouteImport } from './routes/(authenticated)/(app)/$slug/projects/$id/index'
+import { Route as authenticatedappSlugSettingsWorkspaceProjectStatusesRouteImport } from './routes/(authenticated)/(app)/$slug/settings/workspace/project-statuses'
+import { Route as authenticatedappSlugSettingsWorkspaceGeneralRouteImport } from './routes/(authenticated)/(app)/$slug/settings/workspace/general'
+import { Route as authenticatedappSlugProjectsIdTasksRouteImport } from './routes/(authenticated)/(app)/$slug/projects/$id/tasks'
+import { Route as authenticatedappSlugProjectsIdOverviewRouteImport } from './routes/(authenticated)/(app)/$slug/projects/$id/overview'
+import { Route as authenticatedappSlugSettingsAccountProfileIndexRouteImport } from './routes/(authenticated)/(app)/$slug/settings/account/profile/index'
+import { Route as authenticatedappSlugSettingsAccountPreferencesIndexRouteImport } from './routes/(authenticated)/(app)/$slug/settings/account/preferences/index'
 
 const signRouteRoute = signRouteRouteImport.update({
   id: '/(sign)',
@@ -69,10 +77,10 @@ const authenticatedOnboardingIndexRoute =
     path: '/',
     getParentRoute: () => authenticatedOnboardingRouteRoute,
   } as any)
-const authenticatedOnboardingStep1Route =
-  authenticatedOnboardingStep1RouteImport.update({
-    id: '/step-1',
-    path: '/step-1',
+const authenticatedOnboardingWorkspaceRoute =
+  authenticatedOnboardingWorkspaceRouteImport.update({
+    id: '/workspace',
+    path: '/workspace',
     getParentRoute: () => authenticatedOnboardingRouteRoute,
   } as any)
 const authenticatedOnboardingSetupProfileRoute =
@@ -87,22 +95,71 @@ const authenticatedOnboardingCompleteRoute =
     path: '/complete',
     getParentRoute: () => authenticatedOnboardingRouteRoute,
   } as any)
-const authenticatedappHomeRoute = authenticatedappHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => authenticatedappRouteRoute,
-} as any)
-const authenticatedSettingsAccountProfileIndexRoute =
-  authenticatedSettingsAccountProfileIndexRouteImport.update({
+const authenticatedappSlugRouteRoute =
+  authenticatedappSlugRouteRouteImport.update({
+    id: '/$slug',
+    path: '/$slug',
+    getParentRoute: () => authenticatedappRouteRoute,
+  } as any)
+const authenticatedappSlugHomeRoute =
+  authenticatedappSlugHomeRouteImport.update({
+    id: '/home',
+    path: '/home',
+    getParentRoute: () => authenticatedappSlugRouteRoute,
+  } as any)
+const authenticatedappSlugProjectsIndexRoute =
+  authenticatedappSlugProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => authenticatedappSlugRouteRoute,
+  } as any)
+const authenticatedappSlugProjectsIdRouteRoute =
+  authenticatedappSlugProjectsIdRouteRouteImport.update({
+    id: '/projects/$id',
+    path: '/projects/$id',
+    getParentRoute: () => authenticatedappSlugRouteRoute,
+  } as any)
+const authenticatedappSlugProjectsIdIndexRoute =
+  authenticatedappSlugProjectsIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => authenticatedappSlugProjectsIdRouteRoute,
+  } as any)
+const authenticatedappSlugSettingsWorkspaceProjectStatusesRoute =
+  authenticatedappSlugSettingsWorkspaceProjectStatusesRouteImport.update({
+    id: '/settings/workspace/project-statuses',
+    path: '/settings/workspace/project-statuses',
+    getParentRoute: () => authenticatedappSlugRouteRoute,
+  } as any)
+const authenticatedappSlugSettingsWorkspaceGeneralRoute =
+  authenticatedappSlugSettingsWorkspaceGeneralRouteImport.update({
+    id: '/settings/workspace/general',
+    path: '/settings/workspace/general',
+    getParentRoute: () => authenticatedappSlugRouteRoute,
+  } as any)
+const authenticatedappSlugProjectsIdTasksRoute =
+  authenticatedappSlugProjectsIdTasksRouteImport.update({
+    id: '/tasks',
+    path: '/tasks',
+    getParentRoute: () => authenticatedappSlugProjectsIdRouteRoute,
+  } as any)
+const authenticatedappSlugProjectsIdOverviewRoute =
+  authenticatedappSlugProjectsIdOverviewRouteImport.update({
+    id: '/overview',
+    path: '/overview',
+    getParentRoute: () => authenticatedappSlugProjectsIdRouteRoute,
+  } as any)
+const authenticatedappSlugSettingsAccountProfileIndexRoute =
+  authenticatedappSlugSettingsAccountProfileIndexRouteImport.update({
     id: '/settings/account/profile/',
     path: '/settings/account/profile/',
-    getParentRoute: () => authenticatedRouteRoute,
+    getParentRoute: () => authenticatedappSlugRouteRoute,
   } as any)
-const authenticatedSettingsAccountPreferencesIndexRoute =
-  authenticatedSettingsAccountPreferencesIndexRouteImport.update({
+const authenticatedappSlugSettingsAccountPreferencesIndexRoute =
+  authenticatedappSlugSettingsAccountPreferencesIndexRouteImport.update({
     id: '/settings/account/preferences/',
     path: '/settings/account/preferences/',
-    getParentRoute: () => authenticatedRouteRoute,
+    getParentRoute: () => authenticatedappSlugRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -111,26 +168,41 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
-  '/home': typeof authenticatedappHomeRoute
+  '/$slug': typeof authenticatedappSlugRouteRouteWithChildren
   '/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
   '/onboarding/setup-profile': typeof authenticatedOnboardingSetupProfileRoute
-  '/onboarding/step-1': typeof authenticatedOnboardingStep1Route
+  '/onboarding/workspace': typeof authenticatedOnboardingWorkspaceRoute
   '/onboarding/': typeof authenticatedOnboardingIndexRoute
-  '/settings/account/preferences/': typeof authenticatedSettingsAccountPreferencesIndexRoute
-  '/settings/account/profile/': typeof authenticatedSettingsAccountProfileIndexRoute
+  '/$slug/home': typeof authenticatedappSlugHomeRoute
+  '/$slug/projects/$id': typeof authenticatedappSlugProjectsIdRouteRouteWithChildren
+  '/$slug/projects/': typeof authenticatedappSlugProjectsIndexRoute
+  '/$slug/projects/$id/overview': typeof authenticatedappSlugProjectsIdOverviewRoute
+  '/$slug/projects/$id/tasks': typeof authenticatedappSlugProjectsIdTasksRoute
+  '/$slug/settings/workspace/general': typeof authenticatedappSlugSettingsWorkspaceGeneralRoute
+  '/$slug/settings/workspace/project-statuses': typeof authenticatedappSlugSettingsWorkspaceProjectStatusesRoute
+  '/$slug/projects/$id/': typeof authenticatedappSlugProjectsIdIndexRoute
+  '/$slug/settings/account/preferences/': typeof authenticatedappSlugSettingsAccountPreferencesIndexRoute
+  '/$slug/settings/account/profile/': typeof authenticatedappSlugSettingsAccountProfileIndexRoute
 }
 export interface FileRoutesByTo {
   '/goodbye': typeof publicGoodbyeRoute
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
-  '/home': typeof authenticatedappHomeRoute
+  '/$slug': typeof authenticatedappSlugRouteRouteWithChildren
   '/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
   '/onboarding/setup-profile': typeof authenticatedOnboardingSetupProfileRoute
-  '/onboarding/step-1': typeof authenticatedOnboardingStep1Route
+  '/onboarding/workspace': typeof authenticatedOnboardingWorkspaceRoute
   '/onboarding': typeof authenticatedOnboardingIndexRoute
-  '/settings/account/preferences': typeof authenticatedSettingsAccountPreferencesIndexRoute
-  '/settings/account/profile': typeof authenticatedSettingsAccountProfileIndexRoute
+  '/$slug/home': typeof authenticatedappSlugHomeRoute
+  '/$slug/projects': typeof authenticatedappSlugProjectsIndexRoute
+  '/$slug/projects/$id/overview': typeof authenticatedappSlugProjectsIdOverviewRoute
+  '/$slug/projects/$id/tasks': typeof authenticatedappSlugProjectsIdTasksRoute
+  '/$slug/settings/workspace/general': typeof authenticatedappSlugSettingsWorkspaceGeneralRoute
+  '/$slug/settings/workspace/project-statuses': typeof authenticatedappSlugSettingsWorkspaceProjectStatusesRoute
+  '/$slug/projects/$id': typeof authenticatedappSlugProjectsIdIndexRoute
+  '/$slug/settings/account/preferences': typeof authenticatedappSlugSettingsAccountPreferencesIndexRoute
+  '/$slug/settings/account/profile': typeof authenticatedappSlugSettingsAccountProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,13 +214,21 @@ export interface FileRoutesById {
   '/(sign)/sign-in': typeof signSignInRoute
   '/(sign)/sign-up': typeof signSignUpRoute
   '/(public)/': typeof publicIndexRoute
-  '/(authenticated)/(app)/home': typeof authenticatedappHomeRoute
+  '/(authenticated)/(app)/$slug': typeof authenticatedappSlugRouteRouteWithChildren
   '/(authenticated)/onboarding/complete': typeof authenticatedOnboardingCompleteRoute
   '/(authenticated)/onboarding/setup-profile': typeof authenticatedOnboardingSetupProfileRoute
-  '/(authenticated)/onboarding/step-1': typeof authenticatedOnboardingStep1Route
+  '/(authenticated)/onboarding/workspace': typeof authenticatedOnboardingWorkspaceRoute
   '/(authenticated)/onboarding/': typeof authenticatedOnboardingIndexRoute
-  '/(authenticated)/settings/account/preferences/': typeof authenticatedSettingsAccountPreferencesIndexRoute
-  '/(authenticated)/settings/account/profile/': typeof authenticatedSettingsAccountProfileIndexRoute
+  '/(authenticated)/(app)/$slug/home': typeof authenticatedappSlugHomeRoute
+  '/(authenticated)/(app)/$slug/projects/$id': typeof authenticatedappSlugProjectsIdRouteRouteWithChildren
+  '/(authenticated)/(app)/$slug/projects/': typeof authenticatedappSlugProjectsIndexRoute
+  '/(authenticated)/(app)/$slug/projects/$id/overview': typeof authenticatedappSlugProjectsIdOverviewRoute
+  '/(authenticated)/(app)/$slug/projects/$id/tasks': typeof authenticatedappSlugProjectsIdTasksRoute
+  '/(authenticated)/(app)/$slug/settings/workspace/general': typeof authenticatedappSlugSettingsWorkspaceGeneralRoute
+  '/(authenticated)/(app)/$slug/settings/workspace/project-statuses': typeof authenticatedappSlugSettingsWorkspaceProjectStatusesRoute
+  '/(authenticated)/(app)/$slug/projects/$id/': typeof authenticatedappSlugProjectsIdIndexRoute
+  '/(authenticated)/(app)/$slug/settings/account/preferences/': typeof authenticatedappSlugSettingsAccountPreferencesIndexRoute
+  '/(authenticated)/(app)/$slug/settings/account/profile/': typeof authenticatedappSlugSettingsAccountProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -158,26 +238,41 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/'
-    | '/home'
+    | '/$slug'
     | '/onboarding/complete'
     | '/onboarding/setup-profile'
-    | '/onboarding/step-1'
+    | '/onboarding/workspace'
     | '/onboarding/'
-    | '/settings/account/preferences/'
-    | '/settings/account/profile/'
+    | '/$slug/home'
+    | '/$slug/projects/$id'
+    | '/$slug/projects/'
+    | '/$slug/projects/$id/overview'
+    | '/$slug/projects/$id/tasks'
+    | '/$slug/settings/workspace/general'
+    | '/$slug/settings/workspace/project-statuses'
+    | '/$slug/projects/$id/'
+    | '/$slug/settings/account/preferences/'
+    | '/$slug/settings/account/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/goodbye'
     | '/sign-in'
     | '/sign-up'
     | '/'
-    | '/home'
+    | '/$slug'
     | '/onboarding/complete'
     | '/onboarding/setup-profile'
-    | '/onboarding/step-1'
+    | '/onboarding/workspace'
     | '/onboarding'
-    | '/settings/account/preferences'
-    | '/settings/account/profile'
+    | '/$slug/home'
+    | '/$slug/projects'
+    | '/$slug/projects/$id/overview'
+    | '/$slug/projects/$id/tasks'
+    | '/$slug/settings/workspace/general'
+    | '/$slug/settings/workspace/project-statuses'
+    | '/$slug/projects/$id'
+    | '/$slug/settings/account/preferences'
+    | '/$slug/settings/account/profile'
   id:
     | '__root__'
     | '/(authenticated)'
@@ -188,13 +283,21 @@ export interface FileRouteTypes {
     | '/(sign)/sign-in'
     | '/(sign)/sign-up'
     | '/(public)/'
-    | '/(authenticated)/(app)/home'
+    | '/(authenticated)/(app)/$slug'
     | '/(authenticated)/onboarding/complete'
     | '/(authenticated)/onboarding/setup-profile'
-    | '/(authenticated)/onboarding/step-1'
+    | '/(authenticated)/onboarding/workspace'
     | '/(authenticated)/onboarding/'
-    | '/(authenticated)/settings/account/preferences/'
-    | '/(authenticated)/settings/account/profile/'
+    | '/(authenticated)/(app)/$slug/home'
+    | '/(authenticated)/(app)/$slug/projects/$id'
+    | '/(authenticated)/(app)/$slug/projects/'
+    | '/(authenticated)/(app)/$slug/projects/$id/overview'
+    | '/(authenticated)/(app)/$slug/projects/$id/tasks'
+    | '/(authenticated)/(app)/$slug/settings/workspace/general'
+    | '/(authenticated)/(app)/$slug/settings/workspace/project-statuses'
+    | '/(authenticated)/(app)/$slug/projects/$id/'
+    | '/(authenticated)/(app)/$slug/settings/account/preferences/'
+    | '/(authenticated)/(app)/$slug/settings/account/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -269,11 +372,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedOnboardingIndexRouteImport
       parentRoute: typeof authenticatedOnboardingRouteRoute
     }
-    '/(authenticated)/onboarding/step-1': {
-      id: '/(authenticated)/onboarding/step-1'
-      path: '/step-1'
-      fullPath: '/onboarding/step-1'
-      preLoaderRoute: typeof authenticatedOnboardingStep1RouteImport
+    '/(authenticated)/onboarding/workspace': {
+      id: '/(authenticated)/onboarding/workspace'
+      path: '/workspace'
+      fullPath: '/onboarding/workspace'
+      preLoaderRoute: typeof authenticatedOnboardingWorkspaceRouteImport
       parentRoute: typeof authenticatedOnboardingRouteRoute
     }
     '/(authenticated)/onboarding/setup-profile': {
@@ -290,36 +393,145 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedOnboardingCompleteRouteImport
       parentRoute: typeof authenticatedOnboardingRouteRoute
     }
-    '/(authenticated)/(app)/home': {
-      id: '/(authenticated)/(app)/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof authenticatedappHomeRouteImport
+    '/(authenticated)/(app)/$slug': {
+      id: '/(authenticated)/(app)/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof authenticatedappSlugRouteRouteImport
       parentRoute: typeof authenticatedappRouteRoute
     }
-    '/(authenticated)/settings/account/profile/': {
-      id: '/(authenticated)/settings/account/profile/'
-      path: '/settings/account/profile'
-      fullPath: '/settings/account/profile/'
-      preLoaderRoute: typeof authenticatedSettingsAccountProfileIndexRouteImport
-      parentRoute: typeof authenticatedRouteRoute
+    '/(authenticated)/(app)/$slug/home': {
+      id: '/(authenticated)/(app)/$slug/home'
+      path: '/home'
+      fullPath: '/$slug/home'
+      preLoaderRoute: typeof authenticatedappSlugHomeRouteImport
+      parentRoute: typeof authenticatedappSlugRouteRoute
     }
-    '/(authenticated)/settings/account/preferences/': {
-      id: '/(authenticated)/settings/account/preferences/'
+    '/(authenticated)/(app)/$slug/projects/': {
+      id: '/(authenticated)/(app)/$slug/projects/'
+      path: '/projects'
+      fullPath: '/$slug/projects/'
+      preLoaderRoute: typeof authenticatedappSlugProjectsIndexRouteImport
+      parentRoute: typeof authenticatedappSlugRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/projects/$id': {
+      id: '/(authenticated)/(app)/$slug/projects/$id'
+      path: '/projects/$id'
+      fullPath: '/$slug/projects/$id'
+      preLoaderRoute: typeof authenticatedappSlugProjectsIdRouteRouteImport
+      parentRoute: typeof authenticatedappSlugRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/projects/$id/': {
+      id: '/(authenticated)/(app)/$slug/projects/$id/'
+      path: '/'
+      fullPath: '/$slug/projects/$id/'
+      preLoaderRoute: typeof authenticatedappSlugProjectsIdIndexRouteImport
+      parentRoute: typeof authenticatedappSlugProjectsIdRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/settings/workspace/project-statuses': {
+      id: '/(authenticated)/(app)/$slug/settings/workspace/project-statuses'
+      path: '/settings/workspace/project-statuses'
+      fullPath: '/$slug/settings/workspace/project-statuses'
+      preLoaderRoute: typeof authenticatedappSlugSettingsWorkspaceProjectStatusesRouteImport
+      parentRoute: typeof authenticatedappSlugRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/settings/workspace/general': {
+      id: '/(authenticated)/(app)/$slug/settings/workspace/general'
+      path: '/settings/workspace/general'
+      fullPath: '/$slug/settings/workspace/general'
+      preLoaderRoute: typeof authenticatedappSlugSettingsWorkspaceGeneralRouteImport
+      parentRoute: typeof authenticatedappSlugRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/projects/$id/tasks': {
+      id: '/(authenticated)/(app)/$slug/projects/$id/tasks'
+      path: '/tasks'
+      fullPath: '/$slug/projects/$id/tasks'
+      preLoaderRoute: typeof authenticatedappSlugProjectsIdTasksRouteImport
+      parentRoute: typeof authenticatedappSlugProjectsIdRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/projects/$id/overview': {
+      id: '/(authenticated)/(app)/$slug/projects/$id/overview'
+      path: '/overview'
+      fullPath: '/$slug/projects/$id/overview'
+      preLoaderRoute: typeof authenticatedappSlugProjectsIdOverviewRouteImport
+      parentRoute: typeof authenticatedappSlugProjectsIdRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/settings/account/profile/': {
+      id: '/(authenticated)/(app)/$slug/settings/account/profile/'
+      path: '/settings/account/profile'
+      fullPath: '/$slug/settings/account/profile/'
+      preLoaderRoute: typeof authenticatedappSlugSettingsAccountProfileIndexRouteImport
+      parentRoute: typeof authenticatedappSlugRouteRoute
+    }
+    '/(authenticated)/(app)/$slug/settings/account/preferences/': {
+      id: '/(authenticated)/(app)/$slug/settings/account/preferences/'
       path: '/settings/account/preferences'
-      fullPath: '/settings/account/preferences/'
-      preLoaderRoute: typeof authenticatedSettingsAccountPreferencesIndexRouteImport
-      parentRoute: typeof authenticatedRouteRoute
+      fullPath: '/$slug/settings/account/preferences/'
+      preLoaderRoute: typeof authenticatedappSlugSettingsAccountPreferencesIndexRouteImport
+      parentRoute: typeof authenticatedappSlugRouteRoute
     }
   }
 }
 
+interface authenticatedappSlugProjectsIdRouteRouteChildren {
+  authenticatedappSlugProjectsIdOverviewRoute: typeof authenticatedappSlugProjectsIdOverviewRoute
+  authenticatedappSlugProjectsIdTasksRoute: typeof authenticatedappSlugProjectsIdTasksRoute
+  authenticatedappSlugProjectsIdIndexRoute: typeof authenticatedappSlugProjectsIdIndexRoute
+}
+
+const authenticatedappSlugProjectsIdRouteRouteChildren: authenticatedappSlugProjectsIdRouteRouteChildren =
+  {
+    authenticatedappSlugProjectsIdOverviewRoute:
+      authenticatedappSlugProjectsIdOverviewRoute,
+    authenticatedappSlugProjectsIdTasksRoute:
+      authenticatedappSlugProjectsIdTasksRoute,
+    authenticatedappSlugProjectsIdIndexRoute:
+      authenticatedappSlugProjectsIdIndexRoute,
+  }
+
+const authenticatedappSlugProjectsIdRouteRouteWithChildren =
+  authenticatedappSlugProjectsIdRouteRoute._addFileChildren(
+    authenticatedappSlugProjectsIdRouteRouteChildren,
+  )
+
+interface authenticatedappSlugRouteRouteChildren {
+  authenticatedappSlugHomeRoute: typeof authenticatedappSlugHomeRoute
+  authenticatedappSlugProjectsIdRouteRoute: typeof authenticatedappSlugProjectsIdRouteRouteWithChildren
+  authenticatedappSlugProjectsIndexRoute: typeof authenticatedappSlugProjectsIndexRoute
+  authenticatedappSlugSettingsWorkspaceGeneralRoute: typeof authenticatedappSlugSettingsWorkspaceGeneralRoute
+  authenticatedappSlugSettingsWorkspaceProjectStatusesRoute: typeof authenticatedappSlugSettingsWorkspaceProjectStatusesRoute
+  authenticatedappSlugSettingsAccountPreferencesIndexRoute: typeof authenticatedappSlugSettingsAccountPreferencesIndexRoute
+  authenticatedappSlugSettingsAccountProfileIndexRoute: typeof authenticatedappSlugSettingsAccountProfileIndexRoute
+}
+
+const authenticatedappSlugRouteRouteChildren: authenticatedappSlugRouteRouteChildren =
+  {
+    authenticatedappSlugHomeRoute: authenticatedappSlugHomeRoute,
+    authenticatedappSlugProjectsIdRouteRoute:
+      authenticatedappSlugProjectsIdRouteRouteWithChildren,
+    authenticatedappSlugProjectsIndexRoute:
+      authenticatedappSlugProjectsIndexRoute,
+    authenticatedappSlugSettingsWorkspaceGeneralRoute:
+      authenticatedappSlugSettingsWorkspaceGeneralRoute,
+    authenticatedappSlugSettingsWorkspaceProjectStatusesRoute:
+      authenticatedappSlugSettingsWorkspaceProjectStatusesRoute,
+    authenticatedappSlugSettingsAccountPreferencesIndexRoute:
+      authenticatedappSlugSettingsAccountPreferencesIndexRoute,
+    authenticatedappSlugSettingsAccountProfileIndexRoute:
+      authenticatedappSlugSettingsAccountProfileIndexRoute,
+  }
+
+const authenticatedappSlugRouteRouteWithChildren =
+  authenticatedappSlugRouteRoute._addFileChildren(
+    authenticatedappSlugRouteRouteChildren,
+  )
+
 interface authenticatedappRouteRouteChildren {
-  authenticatedappHomeRoute: typeof authenticatedappHomeRoute
+  authenticatedappSlugRouteRoute: typeof authenticatedappSlugRouteRouteWithChildren
 }
 
 const authenticatedappRouteRouteChildren: authenticatedappRouteRouteChildren = {
-  authenticatedappHomeRoute: authenticatedappHomeRoute,
+  authenticatedappSlugRouteRoute: authenticatedappSlugRouteRouteWithChildren,
 }
 
 const authenticatedappRouteRouteWithChildren =
@@ -330,7 +542,7 @@ const authenticatedappRouteRouteWithChildren =
 interface authenticatedOnboardingRouteRouteChildren {
   authenticatedOnboardingCompleteRoute: typeof authenticatedOnboardingCompleteRoute
   authenticatedOnboardingSetupProfileRoute: typeof authenticatedOnboardingSetupProfileRoute
-  authenticatedOnboardingStep1Route: typeof authenticatedOnboardingStep1Route
+  authenticatedOnboardingWorkspaceRoute: typeof authenticatedOnboardingWorkspaceRoute
   authenticatedOnboardingIndexRoute: typeof authenticatedOnboardingIndexRoute
 }
 
@@ -339,7 +551,8 @@ const authenticatedOnboardingRouteRouteChildren: authenticatedOnboardingRouteRou
     authenticatedOnboardingCompleteRoute: authenticatedOnboardingCompleteRoute,
     authenticatedOnboardingSetupProfileRoute:
       authenticatedOnboardingSetupProfileRoute,
-    authenticatedOnboardingStep1Route: authenticatedOnboardingStep1Route,
+    authenticatedOnboardingWorkspaceRoute:
+      authenticatedOnboardingWorkspaceRoute,
     authenticatedOnboardingIndexRoute: authenticatedOnboardingIndexRoute,
   }
 
@@ -351,18 +564,12 @@ const authenticatedOnboardingRouteRouteWithChildren =
 interface authenticatedRouteRouteChildren {
   authenticatedappRouteRoute: typeof authenticatedappRouteRouteWithChildren
   authenticatedOnboardingRouteRoute: typeof authenticatedOnboardingRouteRouteWithChildren
-  authenticatedSettingsAccountPreferencesIndexRoute: typeof authenticatedSettingsAccountPreferencesIndexRoute
-  authenticatedSettingsAccountProfileIndexRoute: typeof authenticatedSettingsAccountProfileIndexRoute
 }
 
 const authenticatedRouteRouteChildren: authenticatedRouteRouteChildren = {
   authenticatedappRouteRoute: authenticatedappRouteRouteWithChildren,
   authenticatedOnboardingRouteRoute:
     authenticatedOnboardingRouteRouteWithChildren,
-  authenticatedSettingsAccountPreferencesIndexRoute:
-    authenticatedSettingsAccountPreferencesIndexRoute,
-  authenticatedSettingsAccountProfileIndexRoute:
-    authenticatedSettingsAccountProfileIndexRoute,
 }
 
 const authenticatedRouteRouteWithChildren =

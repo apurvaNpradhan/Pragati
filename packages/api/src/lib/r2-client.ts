@@ -1,5 +1,5 @@
 import { S3Client } from "@aws-sdk/client-s3";
-import { env } from "@zenkai/env/server";
+import { env } from "@pragati/env/server";
 
 export const r2Client = new S3Client({
 	region: "auto",

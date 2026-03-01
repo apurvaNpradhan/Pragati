@@ -14,10 +14,10 @@
 		"@fastify/multipart": "^9.4.0",
 		"@hono/trpc-server": "^0.4.0",
 		"@trpc/server": "catalog:",
-		"@zenkai/api": "workspace:*",
-		"@zenkai/auth": "workspace:*",
-		"@zenkai/db": "workspace:*",
-		"@zenkai/env": "workspace:*",
+		"@pragati/api": "workspace:*",
+		"@pragati/auth": "workspace:*",
+		"@pragati/db": "workspace:*",
+		"@pragati/env": "workspace:*",
 		"better-auth": "catalog:",
 		"dotenv": "catalog:",
 		"fastify": "^5.3.3",
@@ -25,7 +25,7 @@
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
-		"@zenkai/config": "workspace:*",
+		"@pragati/config": "workspace:*",
 		"tsdown": "^0.16.5",
 		"tsx": "^4.19.2",
 		"typescript": "catalog:"

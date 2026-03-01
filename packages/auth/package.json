@@ -1,5 +1,5 @@
 {
-	"name": "@zenkai/auth",
+	"name": "@pragati/auth",
 	"type": "module",
 	"exports": {
 		".": {
@@ -11,17 +11,17 @@
 	},
 	"scripts": {},
 	"dependencies": {
-		"@zenkai/email": "workspace:*",
+		"@pragati/email": "workspace:*",
 		"@better-auth/expo": "catalog:",
-		"@zenkai/db": "workspace:*",
-		"@zenkai/env": "workspace:*",
+		"@pragati/db": "workspace:*",
+		"@pragati/env": "workspace:*",
 		"better-auth": "catalog:",
 		"dotenv": "catalog:",
 		"resend": "^6.9.2",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@zenkai/config": "workspace:*",
+		"@pragati/config": "workspace:*",
 		"typescript": "catalog:"
 	}
 }
